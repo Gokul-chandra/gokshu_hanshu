@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOKSHU</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <span class="arc arc-left" aria-hidden="true"></span>
+    <span class="arc arc-right" aria-hidden="true"></span>
+
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="GOKSHU home">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14 18V14a10 10 0 0 1 20 0v4h4l-2 26H12l-2-26h4zm4 0h12v-4a6 6 0 0 0-12 0v4z" fill="#0b2a6f"/>
+          <g stroke="#f5c518" stroke-width="2.5" stroke-linecap="round">
+            <line x1="2" y1="24" x2="9" y2="24"/>
+            <line x1="4" y1="30" x2="9" y2="30"/>
+            <line x1="6" y1="36" x2="10" y2="36"/>
+          </g>
+        </svg>
+        <span class="logo-text">GOKSHU</span>
+      </a>
+
+      <span class="divider" aria-hidden="true"></span>
+
+      <!-- Search -->
+      <form class="search" role="search" onsubmit="return false;">
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Search for Products, Brands and More..."
+          aria-label="Search for products, brands and more"
+        />
+        <button type="submit" class="search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="#fff" stroke-width="2.4"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <span class="divider divider-hide-sm" aria-hidden="true"></span>
+
+      <!-- Delivery location -->
+      <button type="button" class="location">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#0b2a6f"/>
+        </svg>
+        <span class="location-text">
+          <span class="location-label">Deliver to</span>
+          <span class="location-value">Rudrapur
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+
+      <span class="divider divider-hide-md" aria-hidden="true"></span>
+
+      <!-- Account -->
+      <button type="button" class="account">
+        <svg class="user" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4.5" fill="#0b2a6f"/>
+          <path d="M3.5 22c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5z" fill="#0b2a6f"/>
+        </svg>
+        <span class="account-text">
+          <span class="account-signin">Sign In</span>
+          <span class="account-value">Account
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <p class="preview-note">Navbar preview. Browser width badhakar responsive behaviour dekh sakte hain.</p>
+  </main>
+
+</body>
+</html>
