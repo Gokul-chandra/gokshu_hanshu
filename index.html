@@ -56,7 +56,7 @@
           </svg>
           <span class="location-text">
             <span class="location-label">Deliver to</span>
-            <span class="location-value">Rudrapur
+            <span class="location-value"><span class="loc-name">Rudrapur</span>
               <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -91,11 +91,11 @@
                   <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
                   <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-                <input type="text" placeholder="Search area, street, landmark, or PIN..." aria-label="Search area, street, landmark, or PIN" />
+                <input type="text" id="dpSearch" placeholder="Search area, street, landmark, or PIN... (Enter dabayein)" aria-label="Search area, street, landmark, or PIN" />
               </label>
 
               <!-- Current location -->
-              <button type="button" class="dp-current">
+              <button type="button" class="dp-current" id="dpCurrent">
                 <span class="dp-current-icon">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="7" fill="none" stroke="#fff" stroke-width="2"/>
@@ -144,10 +144,10 @@
                   </svg>
                   SELECTED DELIVERY AREA
                 </div>
-                <p>Tap &ldquo;Use Current Device Location&rdquo;, search your area above, or click the map.</p>
+                <p id="dpSelectedText">Tap &ldquo;Use Current Device Location&rdquo;, search your area above, or click the map.</p>
                 <label class="dp-tag">
                   <span>Address Tag (e.g. Home, Office)</span>
-                  <input type="text" value="Home" />
+                  <input type="text" id="dpTag" value="Home" />
                 </label>
               </div>
 
@@ -204,8 +204,66 @@
         setOpen(!wrap.classList.contains('open'));
       });
 
-      closeBtn.addEventListener('click', function () { setOpen(false); });
-      confirmBtn.addEventListener('click', function () { setOpen(false); });
+      var searchInput = document.getElementById('dpSearch');
+      var currentBtn = document.getElementById('dpCurrent');
+      var selectedText = document.getElementById('dpSelectedText');
+      var tagInput = document.getElementById('dpTag');
+      var locName = wrap.querySelector('.loc-name');
+      var DEFAULT_TEXT = 'Tap “Use Current Device Location”, search your area above, or click the map.';
+      var selectedPlace = null;
+
+      function dismiss() {
+        setOpen(false);
+        // Stop hover from reopening the panel until the mouse leaves
+        wrap.classList.add('dismissed');
+      }
+
+      function showSelected(text) {
+        selectedPlace = text;
+        selectedText.textContent = text;
+      }
+
+      // Re-open via click clears the dismissed state
+      btn.addEventListener('click', function () {
+        wrap.classList.remove('dismissed');
+      });
+      wrap.addEventListener('mouseleave', function () {
+        wrap.classList.remove('dismissed');
+      });
+
+      closeBtn.addEventListener('click', dismiss);
+
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && searchInput.value.trim()) {
+          e.preventDefault();
+          showSelected(searchInput.value.trim());
+        }
+      });
+
+      currentBtn.addEventListener('click', function () {
+        if (!navigator.geolocation) {
+          showSelected('Is browser mein location support nahi hai. Area search karein.');
+          return;
+        }
+        selectedText.textContent = 'Location dhoondh rahe hain...';
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            showSelected('Current location (' + pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4) + ')');
+          },
+          function () {
+            showSelected('Location access nahi mili. Area search karke chunein.');
+          }
+        );
+      });
+
+      confirmBtn.addEventListener('click', function () {
+        if (selectedPlace) {
+          var tag = tagInput.value.trim() || 'Home';
+          locName.textContent = selectedPlace;
+          selectedText.textContent = tag + ': ' + selectedPlace;
+        }
+        dismiss();
+      });
 
       // Click outside or Esc closes the panel
       document.addEventListener('click', function (e) {

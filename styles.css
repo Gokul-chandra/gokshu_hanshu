@@ -235,7 +235,7 @@ body {
 
 /* Hover opens the panel on mouse devices only */
 @media (hover: hover) and (pointer: fine) {
-  .loc-wrap:hover .delivery-panel {
+  .loc-wrap:not(.dismissed):hover .delivery-panel {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -262,7 +262,7 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: #e8efff;
+  background: #fdf3c4;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -279,7 +279,7 @@ body {
 .dp-header-text h3 {
   font-size: 17px;
   font-weight: 700;
-  color: #111d3a;
+  color: var(--navy);
 }
 .dp-header-text p {
   font-size: 12.5px;
@@ -327,6 +327,7 @@ body {
 }
 .dp-search:focus-within {
   border-color: var(--navy);
+  color: var(--navy);
   box-shadow: 0 0 0 3px rgba(11, 42, 111, 0.12);
 }
 .dp-search svg {
@@ -354,8 +355,8 @@ body {
   gap: 12px;
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #bcd0fb;
-  background: #f1f6ff;
+  border: 1px solid #c9d3ea;
+  background: #f1f4fb;
   border-radius: 8px;
   cursor: pointer;
   text-align: left;
@@ -363,13 +364,13 @@ body {
   color: inherit;
 }
 .dp-current:hover {
-  background: #e6efff;
+  background: #e6ebf6;
 }
 .dp-current-icon {
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #1d4ed8;
+  background: var(--navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -387,7 +388,7 @@ body {
 }
 .dp-current-text strong {
   font-size: 14px;
-  color: #1d4ed8;
+  color: var(--navy);
 }
 .dp-current-text small {
   font-size: 12px;
@@ -396,7 +397,7 @@ body {
 .dp-current-arrow {
   width: 18px;
   height: 18px;
-  color: #1d4ed8;
+  color: var(--navy);
   flex-shrink: 0;
 }
 
@@ -559,7 +560,7 @@ body {
   height: 48px;
   border: none;
   border-radius: 8px;
-  background: #1d4ed8;
+  background: linear-gradient(180deg, #1a3f94, var(--navy));
   color: #fff;
   font-size: 15px;
   font-weight: 700;
@@ -567,7 +568,7 @@ body {
   font-family: inherit;
 }
 .dp-confirm:hover {
-  background: #1740b8;
+  background: linear-gradient(180deg, #214ca8, var(--navy-dark));
 }
 .dp-confirm svg {
   width: 18px;
