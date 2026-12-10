@@ -29,7 +29,14 @@ body {
   z-index: 100;
   background: var(--bg);
   box-shadow: 0 2px 8px rgba(11, 42, 111, 0.08);
+}
+
+/* Clips the decorative arcs without clipping the dropdown panel */
+.navbar-deco {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 
 /* Decorative yellow arcs in the corners */
@@ -200,6 +207,373 @@ body {
   height: 16px;
 }
 
+/* ---------- Delivery location panel ---------- */
+.loc-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Outer box is transparent and provides the hover bridge under the button */
+.delivery-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(380px, calc(100vw - 32px));
+  padding-top: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 200;
+}
+
+.loc-wrap.open .delivery-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Hover opens the panel on mouse devices only */
+@media (hover: hover) and (pointer: fine) {
+  .loc-wrap:hover .delivery-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+.dp-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(11, 42, 111, 0.22);
+  overflow: hidden;
+  color: #1c2b4a;
+  font-size: 14px;
+}
+
+.dp-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #eceff5;
+}
+.dp-header-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #e8efff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dp-header-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.dp-header-text {
+  flex: 1;
+  min-width: 0;
+}
+.dp-header-text h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111d3a;
+}
+.dp-header-text p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.dp-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #5b6b86;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dp-close:hover {
+  background: #f1f4fa;
+}
+.dp-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dp-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Search */
+.dp-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #6b7a94;
+  cursor: text;
+}
+.dp-search:focus-within {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(11, 42, 111, 0.12);
+}
+.dp-search svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.dp-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1c2b4a;
+  background: transparent;
+}
+.dp-search input::placeholder {
+  color: #7d8aa3;
+}
+
+/* Current location card */
+.dp-current {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #bcd0fb;
+  background: #f1f6ff;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+}
+.dp-current:hover {
+  background: #e6efff;
+}
+.dp-current-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dp-current-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.dp-current-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dp-current-text strong {
+  font-size: 14px;
+  color: #1d4ed8;
+}
+.dp-current-text small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.dp-current-arrow {
+  width: 18px;
+  height: 18px;
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+
+/* Map placeholder */
+.dp-map {
+  position: relative;
+  height: 230px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, #e7f0e3 0%, #f3f1e7 45%, #dfe9f5 100%);
+}
+.dp-map::before {
+  /* faint road grid so it reads as a map */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, transparent 47%, rgba(255, 255, 255, 0.9) 47%, rgba(255, 255, 255, 0.9) 53%, transparent 53%),
+    linear-gradient(0deg, transparent 42%, rgba(255, 255, 255, 0.9) 42%, rgba(255, 255, 255, 0.9) 48%, transparent 48%);
+  background-size: 100% 100%, 100% 100%;
+  opacity: 0.7;
+}
+.dp-map-toolbar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+.chip {
+  border: none;
+  background: #fff;
+  color: #1c2b4a;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  font-family: inherit;
+}
+.chip.active {
+  background: var(--navy);
+  color: #fff;
+}
+.dp-map-pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -100%);
+  width: 32px;
+  height: 32px;
+  z-index: 1;
+  pointer-events: none;
+}
+.dp-map-pin svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+.dp-map-zoom {
+  position: absolute;
+  right: 10px;
+  top: 56px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  z-index: 2;
+}
+.dp-map-zoom button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: #fff;
+  font-size: 18px;
+  color: #1c2b4a;
+  cursor: pointer;
+}
+.dp-map-zoom button + button {
+  border-top: 1px solid #eceff5;
+}
+.dp-map-hint {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: #fff;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+/* Selected area */
+.dp-selected {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dp-selected-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+.dp-selected-label svg {
+  width: 14px;
+  height: 14px;
+}
+.dp-selected p {
+  font-size: 13px;
+  color: #1c2b4a;
+  line-height: 1.45;
+}
+.dp-tag {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.dp-tag span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.dp-tag input {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #1c2b4a;
+  outline: none;
+  font-family: inherit;
+}
+.dp-tag input:focus {
+  border-color: var(--navy);
+}
+
+/* Confirm */
+.dp-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.dp-confirm:hover {
+  background: #1740b8;
+}
+.dp-confirm svg {
+  width: 18px;
+  height: 18px;
+}
+
 /* ---------- Content placeholder ---------- */
 .content {
   padding: 24px;
@@ -222,7 +596,7 @@ body {
 
 /* Smaller tablets / large phones: hide delivery location */
 @media (max-width: 900px) {
-  .location,
+  .loc-wrap,
   .divider-hide-md {
     display: none;
   }
