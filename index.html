@@ -642,6 +642,25 @@
         el.textContent = msg || '';
         el.hidden = !msg;
       }
+      // Jagah ka naam, poora pata, PIN aur coordinates dikhata hai
+      function renderPlace(el, sel) {
+        el.textContent = '';
+        var name = document.createElement('strong');
+        name.textContent = sel.name;
+        var addr = document.createElement('span');
+        addr.className = 'pl-addr';
+        addr.textContent = sel.address;
+        var area = document.createElement('span');
+        area.className = 'pl-meta';
+        area.textContent = [sel.city, sel.district, sel.state, sel.pin ? 'PIN ' + sel.pin : ''].filter(Boolean).join(' · ');
+        var coords = document.createElement('span');
+        coords.className = 'pl-meta';
+        coords.textContent = 'Lat ' + sel.lat.toFixed(5) + ', Lng ' + sel.lng.toFixed(5);
+        el.appendChild(name);
+        el.appendChild(addr);
+        el.appendChild(area);
+        el.appendChild(coords);
+      }
       function mapsNote(msg) {
         showNote('dpNote', msg);
         showNote('locNote', msg);
@@ -743,11 +762,36 @@
         function cleanAddress(text) {
           return text.replace(/, India$/, '');
         }
+        function findComponent(results, type) {
+          for (var i = 0; i < results.length; i++) {
+            var list = results[i].address_components || [];
+            for (var j = 0; j < list.length; j++) {
+              if (list[j].types.indexOf(type) > -1) return list[j].long_name;
+            }
+          }
+          return '';
+        }
+        function describe(results, c) {
+          var top = results[0];
+          return {
+            name: top.formatted_address.split(',')[0].trim(),
+            address: cleanAddress(top.formatted_address),
+            pin: findComponent(results, 'postal_code'),
+            city: findComponent(results, 'locality') || findComponent(results, 'administrative_area_level_3'),
+            district: findComponent(results, 'administrative_area_level_2'),
+            state: findComponent(results, 'administrative_area_level_1'),
+            lat: c.lat(),
+            lng: c.lng()
+          };
+        }
         function reverseGeocode() {
           var c = api.map.getCenter();
           geocoder.geocode({ location: c }, function (results, status) {
-            var name = status === 'OK' && results[0] ? cleanAddress(results[0].formatted_address) : '';
-            api.selection = { name: name || 'Map par chuni hui jagah', lat: c.lat(), lng: c.lng() };
+            if (status === 'OK' && results && results.length) {
+              api.selection = describe(results, c);
+            } else {
+              api.selection = { name: 'Map par chuni hui jagah', address: '', pin: '', city: '', district: '', state: '', lat: c.lat(), lng: c.lng() };
+            }
             o.onChange(api.selection);
           });
         }
@@ -760,6 +804,17 @@
           }
         }
         api.searchText = function (text) {
+          var m = text.match(/^\s*(-?\d{1,3}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+          if (m && api.map) {
+            var lat = parseFloat(m[1]);
+            var lng = parseFloat(m[2]);
+            if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+              o.onNote('');
+              api.map.setCenter({ lat: lat, lng: lng });
+              api.map.setZoom(17);
+              return;
+            }
+          }
           if (!geocoder) return;
           geocoder.geocode({ address: text, componentRestrictions: { country: 'IN' } }, function (results, status) {
             if (status !== 'OK' || !results[0]) {
@@ -873,7 +928,7 @@
         onChange: function (sel) {
           dpSel = sel;
           showNote('dpNote', '');
-          selectedText.textContent = sel.name;
+          renderPlace(selectedText, sel);
         },
         onNote: function (msg) { showNote('dpNote', msg); }
       });
@@ -917,7 +972,9 @@
         }
         var tag = tagInput.value.trim() || 'Home';
         locName.textContent = dpSel.name;
-        selectedText.textContent = tag + ': ' + dpSel.name;
+        var tagged = JSON.parse(JSON.stringify(dpSel));
+        tagged.name = tag + ': ' + dpSel.name;
+        renderPlace(selectedText, tagged);
         dismiss();
       });
 
@@ -1364,7 +1421,7 @@
         zoomOut: document.querySelector('.loc-zoom button:last-child'),
         onChange: function (sel) {
           locSel = sel;
-          locPicked.textContent = sel.name;
+          renderPlace(locPicked, sel);
           showNote('locNote', '');
         },
         onNote: function (msg) { showNote('locNote', msg); }
@@ -1377,7 +1434,7 @@
           showNote('locNote', 'Pehle map par jagah chunein ya search karein.');
           return;
         }
-        shopMapBox.textContent = locSel.name + ' (' + locSel.lat.toFixed(5) + ', ' + locSel.lng.toFixed(5) + ')';
+        shopMapBox.textContent = locSel.name + ' — ' + locSel.address + ' (' + locSel.lat.toFixed(5) + ', ' + locSel.lng.toFixed(5) + ')';
         shopMapBox.classList.remove('empty');
         goBack();
       });
