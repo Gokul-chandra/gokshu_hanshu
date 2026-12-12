@@ -256,20 +256,20 @@
         <span class="step"><span class="check">&#10003;</span> BUSINESS DETAILS</span>
       </div>
 
-      <input class="inp" type="email" placeholder="Email ID *" />
+      <input class="inp" type="email" id="sellerEmail" placeholder="Email ID *" />
       <div class="inp-wrap">
-        <input class="inp" type="password" placeholder="Create Password *" />
+        <input class="inp" type="password" id="sellerPass" placeholder="Create Password *" />
         <span class="eye" aria-hidden="true">&#128065;</span>
       </div>
       <div class="inp-wrap">
-        <input class="inp" type="password" placeholder="Confirm Password *" />
+        <input class="inp" type="password" id="sellerConfirm" placeholder="Confirm Password *" />
         <span class="eye" aria-hidden="true">&#128065;</span>
       </div>
 
       <p class="terms">By continuing, I agree to Gokshu's <a href="#">Terms of Use</a> &amp; <a href="#">Privacy Policy</a>.</p>
 
       <div class="row-between">
-        <button type="button" class="btn-primary btn-auto">Register &amp; Continue &rarr;</button>
+        <button type="button" class="btn-primary btn-auto" id="sellerRegBtn" data-next="Shop" hidden>Register &amp; Continue &rarr;</button>
         <a href="#" class="link-blue">Already registered? Login</a>
       </div>
 
@@ -326,6 +326,89 @@
 
       <div class="or">OR</div>
       <button type="button" class="btn-google"><span class="g-logo">G</span> Continue with Google</button>
+    </section>
+
+    <!-- Shop: business registration (opens after seller account is created) -->
+    <section class="auth-card shop-screen screen" data-screen="Shop" hidden>
+      <div class="shop-hero">
+        <div class="shop-brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h2.5l2.2 10h10.6l2-7H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg>
+          <div><strong>Gokshu</strong><span>Smart Shopping Platform</span></div>
+        </div>
+        <h2><em>Gokshu</em> &mdash;<br />Digital Dukaan Ki<br />Nayi Shuruwat</h2>
+        <p>Apni Dukan Ko Online Karein, Naye Customers Tak Pahunchein</p>
+        <div class="shop-art" aria-hidden="true">
+          <svg viewBox="0 0 320 230">
+            <defs>
+              <pattern id="shopStripe" width="65" height="10" patternUnits="userSpaceOnUse">
+                <rect width="32.5" height="10" fill="#0b2a6f"/>
+                <rect x="32.5" width="32.5" height="10" fill="#ffffff"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="200" width="320" height="6" fill="#c9d6ee"/>
+            <rect x="40" y="92" width="240" height="108" fill="#f0c58f"/>
+            <rect x="26" y="58" width="268" height="36" fill="url(#shopStripe)"/>
+            <path d="M26 94 q 16.25 14 32.5 0 q 16.25 14 32.5 0 q 16.25 14 32.5 0 q 16.25 14 32.5 0 q 16.25 14 32.5 0 q 16.25 14 32.5 0 q 16.25 14 32.5 0 q 16.25 14 32.5 0 " fill="none" stroke="#0b2a6f" stroke-width="4"/>
+            <rect x="110" y="26" width="100" height="26" rx="4" fill="#ffffff" stroke="#0b2a6f" stroke-width="2"/>
+            <text x="160" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2a6f" font-family="Inter, sans-serif">GOKSHU</text>
+            <rect x="170" y="128" width="92" height="56" fill="#ffffff" stroke="#8a5a2b" stroke-width="4"/>
+            <circle cx="186" cy="150" r="7" fill="#ef4444"/><circle cx="206" cy="150" r="7" fill="#f59e0b"/><circle cx="226" cy="150" r="7" fill="#22c55e"/><circle cx="246" cy="150" r="7" fill="#ef4444"/>
+            <circle cx="186" cy="170" r="7" fill="#f59e0b"/><circle cx="206" cy="170" r="7" fill="#22c55e"/><circle cx="226" cy="170" r="7" fill="#ef4444"/><circle cx="246" cy="170" r="7" fill="#f59e0b"/>
+            <rect x="60" y="128" width="80" height="72" fill="#8a5a2b"/>
+            <rect x="72" y="140" width="56" height="30" fill="#cfe6ff"/>
+            <rect x="262" y="172" width="30" height="28" fill="#d9a86c"/>
+            <rect x="36" y="180" width="26" height="20" fill="#d9a86c"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="shop-form">
+        <div class="shop-form-head">
+          <h3>Naye Shopwala Ke Liye Registration</h3>
+          <button type="button" class="ac-close" data-close aria-label="Close">&times;</button>
+        </div>
+
+        <div class="shop-banner">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="shopBanner">Seller account ready. Complete your shop registration below.</span>
+        </div>
+
+        <div class="sf-group">
+          <div class="sf-title"><span class="sf-num">1</span> Basic Identity</div>
+          <div class="sf-grid">
+            <label class="sf-field"><span>Shop / Business Name</span><input type="text" placeholder="Dukan ka Naam" /></label>
+            <label class="sf-field"><span>Owner's Full Name</span><input type="text" placeholder="Malik ka Poora Naam" /></label>
+          </div>
+        </div>
+
+        <div class="sf-group">
+          <div class="sf-title"><span class="sf-num">2</span> Contact</div>
+          <div class="sf-grid">
+            <label class="sf-field"><span>Primary Mobile Number</span><input type="tel" inputmode="numeric" placeholder="Mobile Number - WhatsApp/SMS alerts ke liye" /></label>
+            <label class="sf-field"><span>Business Email Address</span><input type="email" id="shopEmail" /></label>
+          </div>
+        </div>
+
+        <div class="sf-group">
+          <div class="sf-head-row">
+            <div class="sf-title"><span class="sf-num">3</span> Location</div>
+            <button type="button" class="sf-link" data-next="Location">Choose Shop Location (Map / GPS)</button>
+          </div>
+          <div class="sf-grid">
+            <label class="sf-field full"><span>Shop Address (Line 1)</span><input type="text" placeholder="Map icon tap karein ya shop address likhein" /></label>
+            <label class="sf-field"><span>City</span><input type="text" placeholder="City" /></label>
+            <label class="sf-field"><span>Pincode</span><input type="text" inputmode="numeric" placeholder="Pincode" /></label>
+          </div>
+        </div>
+
+        <label class="sf-check">
+          <input type="checkbox" checked />
+          <span>Main Gokshu Ke <a href="#">Terms &amp; Conditions</a> Ko Manzoor Karta Hoon</span>
+        </label>
+
+        <button type="button" class="btn-primary btn-block">Register</button>
+        <p class="sf-foot">Pehle Se Register Hain? <a href="#">Yahan Login Karein</a></p>
+      </div>
     </section>
 
     <!-- Location: pin the delivery address (opens after Login / Get Started) -->
@@ -574,6 +657,28 @@
         if (target === overlay || (target.closest && target.closest('[data-close]'))) {
           closeScreen();
         }
+      });
+
+      // Seller "Register & Continue" stays hidden until email and both passwords are filled
+      var sellerEmail = document.getElementById('sellerEmail');
+      var sellerPass = document.getElementById('sellerPass');
+      var sellerConfirm = document.getElementById('sellerConfirm');
+      var sellerRegBtn = document.getElementById('sellerRegBtn');
+      var shopBanner = document.getElementById('shopBanner');
+      var shopEmail = document.getElementById('shopEmail');
+
+      function syncSellerButton() {
+        sellerRegBtn.hidden = !(sellerEmail.value.trim() && sellerPass.value && sellerConfirm.value);
+      }
+      [sellerEmail, sellerPass, sellerConfirm].forEach(function (el) {
+        el.addEventListener('input', syncSellerButton);
+      });
+
+      // Pass the seller's email on to the shop registration page
+      sellerRegBtn.addEventListener('click', function () {
+        var email = sellerEmail.value.trim();
+        shopEmail.value = email;
+        shopBanner.textContent = 'Seller account ready for ' + email + '. Complete your shop registration below.';
       });
 
       // Login with Mobile stays hidden until a 10-digit number is typed

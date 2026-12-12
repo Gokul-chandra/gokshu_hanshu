@@ -1568,6 +1568,233 @@ textarea {
   }
 }
 
+/* ---------- Shop registration page ---------- */
+.shop-screen {
+  width: min(980px, 100%);
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  gap: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.shop-hero {
+  background: linear-gradient(160deg, #eaf1ff 0%, #f5f8ff 100%);
+  padding: 32px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+.shop-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+}
+.shop-brand svg {
+  width: 34px;
+  height: 34px;
+}
+.shop-brand strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+.shop-brand span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+.shop-hero h2 {
+  margin-top: 18px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #111d3a;
+}
+.shop-hero h2 em {
+  font-style: normal;
+  color: var(--navy);
+}
+.shop-hero p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.shop-art {
+  margin-top: auto;
+}
+.shop-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.shop-form {
+  padding: 26px 28px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #1c2b4a;
+}
+.shop-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shop-form-head h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111d3a;
+}
+.shop-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #e9f9f0;
+  border: 1px solid #b7e7cc;
+  color: #166a3f;
+  font-size: 13px;
+}
+.shop-banner svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.sf-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sf-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111d3a;
+}
+.sf-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sf-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sf-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sf-grid .full {
+  grid-column: 1 / -1;
+}
+.sf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid #d5dbe8;
+  border-radius: 10px;
+  padding: 8px 12px 9px;
+  background: #fff;
+  min-width: 0;
+}
+.sf-field:focus-within {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(11, 42, 111, 0.12);
+}
+.sf-field span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.sf-field input {
+  border: none;
+  outline: none;
+  padding: 0;
+  min-width: 0;
+  background: transparent;
+  font-size: 14px;
+  color: #1c2b4a;
+}
+.sf-field input::placeholder {
+  color: #9aa5b8;
+}
+
+.sf-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #3b4a66;
+}
+.sf-check input {
+  margin-top: 2px;
+  accent-color: var(--navy);
+}
+.sf-check a,
+.sf-foot a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sf-foot {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Phone: single column, hero hidden */
+@media (max-width: 900px) {
+  .shop-screen {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-height: none;
+    height: 100%;
+    border-radius: 0;
+  }
+  .shop-hero {
+    display: none;
+  }
+  .shop-form {
+    padding: 24px 20px 28px;
+    height: 100%;
+  }
+  .sf-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Content placeholder ---------- */
 .content {
   padding: 24px;
