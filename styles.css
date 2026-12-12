@@ -1570,6 +1570,7 @@ textarea {
 
 /* ---------- Shop registration page ---------- */
 .shop-screen {
+  background: #fff;
   width: min(980px, 100%);
   max-height: calc(100vh - 32px);
   padding: 0;
@@ -1580,7 +1581,7 @@ textarea {
   border-radius: 16px;
 }
 .shop-hero {
-  background: linear-gradient(160deg, #eaf1ff 0%, #f5f8ff 100%);
+  background: #fff;
   padding: 32px 32px 28px;
   display: flex;
   flex-direction: column;

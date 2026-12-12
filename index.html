@@ -406,7 +406,7 @@
           <span>Main Gokshu Ke <a href="#">Terms &amp; Conditions</a> Ko Manzoor Karta Hoon</span>
         </label>
 
-        <button type="button" class="btn-primary btn-block">Register</button>
+        <button type="button" class="btn-primary btn-block" id="shopRegBtn" hidden>Register</button>
         <p class="sf-foot">Pehle Se Register Hain? <a href="#">Yahan Login Karein</a></p>
       </div>
     </section>
@@ -679,7 +679,25 @@
         var email = sellerEmail.value.trim();
         shopEmail.value = email;
         shopBanner.textContent = 'Seller account ready for ' + email + '. Complete your shop registration below.';
+        syncShopButton();
       });
+
+      // Shop "Register" stays hidden until every field is filled and terms are accepted
+      var shopRegBtn = document.getElementById('shopRegBtn');
+      var shopFields = document.querySelectorAll('.shop-form input[type="text"], .shop-form input[type="tel"], .shop-form input[type="email"]');
+      var shopTerms = document.querySelector('.shop-form .sf-check input');
+
+      function syncShopButton() {
+        var allFilled = Array.prototype.every.call(shopFields, function (f) {
+          return f.value.trim() !== '';
+        });
+        shopRegBtn.hidden = !(allFilled && shopTerms.checked);
+      }
+      Array.prototype.forEach.call(shopFields, function (f) {
+        f.addEventListener('input', syncShopButton);
+      });
+      shopTerms.addEventListener('change', syncShopButton);
+      syncShopButton();
 
       // Login with Mobile stays hidden until a 10-digit number is typed
       var mobileInput = document.getElementById('mobileInput');
