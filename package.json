@@ -1,0 +1,18 @@
+{
+  "name": "gokshu-hanshu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gokshu web app with account API on Neon Postgres",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "pg": "^8.23.1"
+  }
+}

@@ -837,27 +837,21 @@
         var email = sellerEmail.value.trim().toLowerCase();
         var pass = sellerPass.value;
         var acc = currentAccount();
-        if (emailTaken(email, acc ? acc.id : null)) {
-          sellerCreateErr.hidden = false;
-          return;
-        }
-        sellerCreateErr.hidden = true;
-        if (acc) {
-          acc.email = email;
-          acc.password = pass;
-        } else {
-          acc = {
-            id: 'acc_' + Date.now() + '_' + Math.floor(Math.random() * 100000),
-            email: email, password: pass, mobile: '', shopName: '', owner: '',
-            address: '', city: '', pin: '', map: '', manual: ''
-          };
-          loadAccounts().push(acc);
-          currentId = acc.id;
-        }
-        saveAccounts();
-        shopEmail.value = email;
-        syncShopButton();
-        goNext('Shop');
+        sellerRegBtn.disabled = true;
+        callApi('/api/accounts/save', 'POST', { id: acc ? acc.id : null, email: email, password: pass })
+          .then(function (r) {
+            syncSellerButton();
+            if (!r.ok) {
+              sellerCreateErr.textContent = r.data.error || 'Account nahi ban paya.';
+              sellerCreateErr.hidden = false;
+              return;
+            }
+            sellerCreateErr.hidden = true;
+            rememberAccount(r.data.account);
+            shopEmail.value = email;
+            syncShopButton();
+            goNext('Shop');
+          });
       });
 
       var sellerTabLogin = document.getElementById('sellerTabLogin');
@@ -870,64 +864,70 @@
       var sellerLoginPass = document.getElementById('sellerLoginPass');
       var sellerLoginBtn = document.getElementById('sellerLoginBtn');
 
-      /* ---------- Accounts saved in this browser ---------- */
-      var STORE_KEY = 'gokshu_accounts_v1';
-      var accountsCache = null;
+      /* ---------- Accounts: saved on the server (Neon Postgres) ---------- */
+      var accountsCache = [];
       var currentId = null;
       var sellerLoginErr = document.getElementById('sellerLoginErr');
       var sellerCreateErr = document.getElementById('sellerCreateErr');
       var shopErr = document.getElementById('shopErr');
 
-      function loadAccounts() {
-        if (accountsCache) return accountsCache;
-        try {
-          accountsCache = JSON.parse(localStorage.getItem(STORE_KEY)) || [];
-        } catch (err) {
-          accountsCache = [];
+      // Server se aaya account yahan rakhte hain (profile aur dashboard ke liye)
+      function rememberAccount(acc) {
+        var found = false;
+        for (var i = 0; i < accountsCache.length; i++) {
+          if (accountsCache[i].id === acc.id) {
+            accountsCache[i] = acc;
+            found = true;
+          }
         }
-        return accountsCache;
-      }
-      function saveAccounts() {
-        try {
-          localStorage.setItem(STORE_KEY, JSON.stringify(loadAccounts()));
-        } catch (err) {
-          // Storage blocked: accounts still work until the page is closed
-        }
+        if (!found) accountsCache.push(acc);
+        currentId = acc.id;
+        return acc;
       }
       function currentAccount() {
-        var list = loadAccounts();
-        for (var i = 0; i < list.length; i++) {
-          if (list[i].id === currentId) return list[i];
+        for (var i = 0; i < accountsCache.length; i++) {
+          if (accountsCache[i].id === currentId) return accountsCache[i];
         }
         return null;
       }
-      function emailTaken(email, exceptId) {
-        var e = email.trim().toLowerCase();
-        return loadAccounts().some(function (a) { return a.email === e && a.id !== exceptId; });
-      }
-      function mobileTaken(mob, exceptId) {
-        return !!mob && loadAccounts().some(function (a) { return a.mobile === mob && a.id !== exceptId; });
-      }
-      // One email OR one mobile number, plus the password, opens the account
-      function findAccount(identifier, password) {
-        var raw = identifier.trim();
-        var em = raw.toLowerCase();
-        var mob = raw.replace(/\D/g, '');
-        var list = loadAccounts();
-        for (var i = 0; i < list.length; i++) {
-          var a = list[i];
-          var byEmail = raw.indexOf('@') > -1 && a.email === em;
-          var byMobile = mob.length === 10 && a.mobile === mob;
-          if ((byEmail || byMobile) && a.password === password) return a;
-        }
-        return null;
+      // Server ko call karta hai; hamesha { ok, status, data } deta hai
+      function callApi(path, method, body) {
+        var opts = { method: method, headers: { 'Content-Type': 'application/json' } };
+        if (body) opts.body = JSON.stringify(body);
+        return fetch(path, opts)
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              return { ok: res.ok, status: res.status, data: data };
+            });
+          })
+          .catch(function () {
+            return { ok: false, status: 0, data: { error: 'Server se connect nahi ho paya. Thodi der baad try karein.' } };
+          });
       }
 
+      // Login button sirf tab enable hota hai jab server wahi email/mobile + password maane
+      var loginCheckTimer = null;
+      var loginCheckSeq = 0;
       function syncSellerLogin() {
         var filled = sellerLoginEmail.value.trim() && sellerLoginPass.value;
-        var ok = !!findAccount(sellerLoginEmail.value, sellerLoginPass.value);
-        sellerLoginBtn.disabled = !ok;
-        sellerLoginErr.hidden = !filled || ok;
+        sellerLoginBtn.disabled = true;
+        sellerLoginErr.hidden = true;
+        clearTimeout(loginCheckTimer);
+        if (!filled) return;
+        loginCheckTimer = setTimeout(function () {
+          var seq = ++loginCheckSeq;
+          callApi('/api/accounts/login', 'POST', {
+            identifier: sellerLoginEmail.value,
+            password: sellerLoginPass.value
+          }).then(function (r) {
+            if (seq !== loginCheckSeq) return; // purana jawab, ignore
+            sellerLoginBtn.disabled = !r.ok;
+            if (!r.ok) {
+              sellerLoginErr.textContent = r.data.error || 'Login nahi ho paya.';
+              sellerLoginErr.hidden = false;
+            }
+          });
+        }, 300);
       }
       function showSellerView(view) {
         var isLogin = view === 'login';
@@ -953,15 +953,26 @@
       var dashboard = document.getElementById('dashboard');
       var topNav = document.querySelector('header.navbar');
       sellerLoginBtn.addEventListener('click', function () {
-        var acc = findAccount(sellerLoginEmail.value, sellerLoginPass.value);
-        if (!acc) return;
-        currentId = acc.id;
-        closeScreen();
-        setOpen(false);
-        setAccOpen(false);
-        topNav.hidden = true;
-        dashboard.hidden = false;
-        window.scrollTo(0, 0);
+        if (sellerLoginBtn.disabled) return;
+        sellerLoginBtn.disabled = true;
+        callApi('/api/accounts/login', 'POST', {
+          identifier: sellerLoginEmail.value,
+          password: sellerLoginPass.value
+        }).then(function (r) {
+          if (!r.ok) {
+            syncSellerLogin();
+            sellerLoginErr.textContent = r.data.error || 'Login nahi ho paya.';
+            sellerLoginErr.hidden = false;
+            return;
+          }
+          rememberAccount(r.data.account);
+          closeScreen();
+          setOpen(false);
+          setAccOpen(false);
+          topNav.hidden = true;
+          dashboard.hidden = false;
+          window.scrollTo(0, 0);
+        });
       });
       // My Profile shows the details entered at account creation
       var profilePanel = document.getElementById('profilePanel');
@@ -1055,25 +1066,35 @@
       // Shop Register saves the shop details into the account, then shows the summary
       shopRegBtn.addEventListener('click', function () {
         var acc = currentAccount();
-        if (!acc) return;
-        var mob = shopMobile.value.replace(/\D/g, '');
-        if (mobileTaken(mob, acc.id)) {
-          shopErr.textContent = 'Ye mobile number pehle se kisi account mein hai.';
+        if (!acc) {
+          shopErr.textContent = 'Pehle account banayein ya login karein.';
           shopErr.hidden = false;
           return;
         }
-        shopErr.hidden = true;
-        acc.mobile = mob;
-        acc.shopName = document.getElementById('shopName').value.trim();
-        acc.owner = document.getElementById('shopOwner').value.trim();
-        acc.address = document.getElementById('shopAddress').value.trim();
-        acc.city = document.getElementById('shopCity').value.trim();
-        acc.pin = document.getElementById('shopPin').value.trim();
-        acc.map = shopMapBox.classList.contains('empty') ? '' : shopMapBox.textContent;
-        acc.manual = document.querySelector('.shop-form input.opt').value.trim();
-        saveAccounts();
-        fillSummary();
-        goNext('Summary');
+        var payload = {
+          mobile: shopMobile.value,
+          shopName: document.getElementById('shopName').value,
+          owner: document.getElementById('shopOwner').value,
+          address: document.getElementById('shopAddress').value,
+          city: document.getElementById('shopCity').value,
+          pin: document.getElementById('shopPin').value,
+          map: shopMapBox.classList.contains('empty') ? '' : shopMapBox.textContent,
+          manual: document.querySelector('.shop-form input.opt').value
+        };
+        shopRegBtn.disabled = true;
+        callApi('/api/accounts/' + encodeURIComponent(acc.id) + '/shop', 'PUT', payload)
+          .then(function (r) {
+            syncShopButton();
+            if (!r.ok) {
+              shopErr.textContent = r.data.error || 'Save nahi ho paya.';
+              shopErr.hidden = false;
+              return;
+            }
+            shopErr.hidden = true;
+            rememberAccount(r.data.account);
+            fillSummary();
+            goNext('Summary');
+          });
       });
       syncShopButton();
 
