@@ -3230,3 +3230,17 @@ section[data-screen="Customer"] h3 {
 .auth-overlay > .cust-card.cust-phone .cust-badge,
 .auth-overlay > .cust-card.cust-phone h3,
 .auth-overlay > .cust-card.cust-phone .sub { align-self: center; }
+
+/* Customer phone screen: app-style header, left aligned, hides old card header */
+.auth-overlay > .cust-card.cust-phone { padding: 0 0 24px; gap: 0; text-align: left; }
+.cust-phone .back-top,
+.cust-phone .cust-badge,
+.cust-phone > h3 { display: none; }
+.cust-top { margin: 0; }
+.cust-phone > .sub { margin: 14px 20px 0; text-align: left; }
+.cust-phone > :not(.cust-top):not(.sub) { margin-left: 20px; margin-right: 20px; }
+.cust-phone > :not(.cust-top):not(.sub):not(.cust-tabs) { margin-top: 14px; }
+.cust-phone .cust-top { flex-shrink: 0; }
+
+.auth-overlay > .cust-card.cust-phone > :not(.cust-top) { width: auto; }
+.auth-overlay > .cust-card.cust-phone .cust-top { width: auto; }
