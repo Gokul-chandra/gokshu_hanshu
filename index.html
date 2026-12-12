@@ -104,7 +104,7 @@
                 <input type="text" id="dpSearch" placeholder="Search area, street, landmark, or PIN..." aria-label="Search area, street, landmark, or PIN" autocomplete="off" />
               </label>
               <ul class="sugg" id="dpSugg" hidden></ul>
-              <p class="search-hint">Search karein: area, mohalla, landmark, PIN, ya coordinates (jaise 28.9606, 79.4188)</p>
+              <p class="search-hint">Search by area, locality, landmark, PIN, or coordinates (e.g. 28.9606, 79.4188)</p>
 
               <!-- Current location -->
               <button type="button" class="dp-current" id="dpCurrent">
@@ -304,7 +304,7 @@
             <div class="pp-row"><span>Shop Address (Line 1)</span><strong data-prof="address"></strong></div>
             <div class="pp-row"><span>City</span><strong data-prof="city"></strong></div>
             <div class="pp-row"><span>Pincode</span><strong data-prof="pin"></strong></div>
-            <div class="pp-row"><span>Map se chuni hui location</span><strong data-prof="map"></strong></div>
+            <div class="pp-row"><span>Location from map</span><strong data-prof="map"></strong></div>
             <div class="pp-row"><span>Manual location</span><strong data-prof="manual"></strong></div>
           </div>
         </section>
@@ -314,8 +314,8 @@
     <!-- Logout confirmation -->
     <div class="confirm-overlay" id="logoutConfirm" hidden>
       <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-        <h3 id="confirmTitle">Logout karna chahte hain?</h3>
-        <p>Kya aap sure hain ki aap Gokshu dashboard se logout karna chahte hain?</p>
+        <h3 id="confirmTitle">Log out?</h3>
+        <p>Are you sure you want to log out of the Gokshu dashboard?</p>
         <div class="confirm-actions">
           <button type="button" class="btn-outline" id="logoutNo">No</button>
           <button type="button" class="btn-primary btn-done" id="logoutYes">Yes</button>
@@ -365,7 +365,7 @@
       <p class="terms">By continuing, I agree to Gokshu's <a href="#">Terms of Use</a> &amp; <a href="#">Privacy Policy</a>.</p>
 
       <div class="row-between">
-        <p class="sl-error" id="sellerCreateErr" hidden>Ye email pehle se account mein hai. Login karein.</p>
+        <p class="sl-error" id="sellerCreateErr" hidden>This email already has an account. Please log in.</p>
         <button type="button" class="btn-primary btn-auto" id="sellerRegBtn" disabled>Register &amp; Continue &rarr;</button>
         <a href="#" class="link-blue">Already registered? Login</a>
       </div>
@@ -383,7 +383,7 @@
           <input class="inp" type="password" id="sellerLoginPass" placeholder="Password *" />
           <span class="eye" aria-hidden="true">&#128065;</span>
         </div>
-        <p class="sl-error" id="sellerLoginErr" hidden>Email/mobile ya password galat hai. Account nahi hai to Create Account karein.</p>
+        <p class="sl-error" id="sellerLoginErr" hidden>Email/mobile or password is incorrect. If you don't have an account, create one.</p>
         <button type="button" class="btn-primary btn-block btn-lg" id="sellerLoginBtn" disabled>Login with Email &amp; Password</button>
       </div>
     </section>
@@ -421,7 +421,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z" fill="currentColor"/></svg>
       </div>
       <h3>Sign in to Gokshu</h3>
-      <p class="sub">Mobile number ya Email ID se login karein. Aapka login aur delivery location aapke profile mein save hoga.</p>
+      <p class="sub">Log in with your mobile number or email ID. Your login and delivery location will be saved to your profile.</p>
 
       <div class="seg seg-pill">
         <button type="button" data-tab class="active" id="custTabMobile">Mobile Number</button>
@@ -705,13 +705,13 @@
     <section class="auth-card cart-card screen" data-screen="Cart" hidden>
       <button type="button" class="back-btn back-top" data-back aria-label="Back">&larr;</button>
       <h3>Your Cart</h3>
-      <p class="sub">Aapke chune hue items yahan dikhenge.</p>
+      <p class="sub">Your selected items will appear here.</p>
       <div class="cart-empty">
         <div class="cart-empty-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
         </div>
-        <strong>Aapka cart khali hai</strong>
-        <span>Products chunkar yahan add karein.</span>
+        <strong>Your cart is empty</strong>
+        <span>Choose products and add them here.</span>
       </div>
       <button type="button" class="btn-primary btn-block" data-next="Customer">Continue shopping &rarr;</button>
     </section>
@@ -723,8 +723,8 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h2.5l2.2 10h10.6l2-7H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg>
           <div><strong>Gokshu</strong><span>Smart Shopping Platform</span></div>
         </div>
-        <h2><em>Gokshu</em> &mdash;<br />Digital Dukaan Ki<br />Nayi Shuruwat</h2>
-        <p>Apni Dukan Ko Online Karein, Naye Customers Tak Pahunchein</p>
+        <h2><em>Gokshu</em> &mdash;<br />Your Digital Store<br />Starts Here</h2>
+        <p>Take your store online and reach new customers</p>
         <div class="shop-art" aria-hidden="true">
           <svg viewBox="0 0 320 230">
             <defs>
@@ -753,8 +753,8 @@
         <div class="shop-form-head">
           <button type="button" class="back-btn" data-back aria-label="Back">&larr;</button>
           <div>
-            <h3>Naye Shopwala Ke Liye Registration</h3>
-            <p>Dukan ki details bharein, phir register karein</p>
+            <h3>Shop Registration</h3>
+            <p>Fill in your store details, then register</p>
           </div>
           <button type="button" class="sf-reset" id="shopReset">Reset</button>
         </div>
@@ -762,15 +762,15 @@
         <div class="sf-group">
           <div class="sf-title"><span class="sf-num">1</span> Basic Identity</div>
           <div class="sf-grid">
-            <label class="sf-field"><span>Shop / Business Name</span><input type="text" id="shopName" placeholder="Dukan ka Naam" /></label>
-            <label class="sf-field"><span>Owner's Full Name</span><input type="text" id="shopOwner" placeholder="Malik ka Poora Naam" /></label>
+            <label class="sf-field"><span>Shop / Business Name</span><input type="text" id="shopName" placeholder="Store name" /></label>
+            <label class="sf-field"><span>Owner's Full Name</span><input type="text" id="shopOwner" placeholder="Owner's full name" /></label>
           </div>
         </div>
 
         <div class="sf-group">
           <div class="sf-title"><span class="sf-num">2</span> Contact</div>
           <div class="sf-grid">
-            <label class="sf-field"><span>Primary Mobile Number</span><input type="tel" inputmode="numeric" id="shopMobile" maxlength="10" placeholder="WhatsApp/SMS alerts ke liye" /></label>
+            <label class="sf-field"><span>Primary Mobile Number</span><input type="tel" inputmode="numeric" id="shopMobile" maxlength="10" placeholder="For WhatsApp/SMS alerts" /></label>
             <label class="sf-field"><span>Business Email Address</span><input type="email" id="shopEmail" /></label>
           </div>
         </div>
@@ -780,10 +780,10 @@
             <div class="sf-title"><span class="sf-num">3</span> Location</div>
             <button type="button" class="sf-pin" data-next="Location" aria-label="Choose shop location on map" title="Choose shop location (Map / GPS)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></button>
           </div>
-          <div class="sf-field full"><span>Map se chuni hui location</span><div class="map-box empty" id="shopMapBox">Abhi koi location nahi chuni gayi</div></div>
-          <label class="sf-field full"><span>Manual location (type karein)</span><input type="text" class="opt" placeholder="Area, landmark ya colony likhein" /></label>
+          <div class="sf-field full"><span>Location from map</span><div class="map-box empty" id="shopMapBox">No location selected yet</div></div>
+          <label class="sf-field full"><span>Manual location (type it)</span><input type="text" class="opt" placeholder="Type area, landmark or colony" /></label>
           <div class="sf-grid">
-            <label class="sf-field full"><span>Shop Address (Line 1)</span><input type="text" id="shopAddress" placeholder="Map icon tap karein ya address likhein" /></label>
+            <label class="sf-field full"><span>Shop Address (Line 1)</span><input type="text" id="shopAddress" placeholder="Tap the map icon or type the address" /></label>
             <label class="sf-field"><span>City</span><input type="text" id="shopCity" placeholder="City" /></label>
             <label class="sf-field"><span>Pincode</span><input type="text" inputmode="numeric" id="shopPin" placeholder="Pincode" /></label>
           </div>
@@ -791,12 +791,12 @@
 
         <label class="sf-check">
           <input type="checkbox" checked />
-          <span>Main Gokshu Ke <a href="#">Terms &amp; Conditions</a> Ko Manzoor Karta Hoon</span>
+          <span>I agree to Gokshu's <a href="#">Terms &amp; Conditions</a></span>
         </label>
 
         <p class="sl-error" id="shopErr" hidden></p>
         <button type="button" class="btn-primary btn-block btn-lg" id="shopRegBtn" disabled>Register</button>
-        <p class="sf-foot">Pehle Se Register Hain? <a href="#">Yahan Login Karein</a></p>
+        <p class="sf-foot">Already registered? <a href="#">Log in here</a></p>
       </div>
     </section>
 
@@ -822,7 +822,7 @@
         <h3 class="sum-title">Waiting for Admin Verification</h3>
       </div>
 
-      <div class="sum-notice">Admin aapki details check karke verify karega. Verify hone ke baad apne Email aur Password se login karke dashboard khol sakte hain.</div>
+      <div class="sum-notice">The admin will check your details and verify your account. After verification, you can log in with your email and password to open the dashboard.</div>
 
       <p class="sum-text">Storefront <strong data-sum="shop"></strong> is registered under <strong data-sum="email"></strong>. Verify your email or sign in with Google to sync this seller profile to your Gokshu cloud account.</p>
 
@@ -850,7 +850,7 @@
         </label>
       </div>
       <ul class="sugg sugg-page" id="locSugg" hidden></ul>
-      <p class="search-hint search-hint-page">Search karein: area, mohalla, landmark, PIN, ya coordinates (jaise 28.9606, 79.4188)</p>
+      <p class="search-hint search-hint-page">Search by area, locality, landmark, PIN, or coordinates (e.g. 28.9606, 79.4188)</p>
 
       <div class="loc-sub">
         <span class="loc-brand">
@@ -887,7 +887,7 @@
         <div class="loc-handle"></div>
         <h4>Pin Your Delivery Location</h4>
         <p>Tap "Use Current GPS", search your street above, or move the map to set your doorstep for delivery.</p>
-        <div class="loc-picked" id="locPicked">Map ko hilakar pin ko sahi jagah par rakhein</div>
+        <div class="loc-picked" id="locPicked">Move the map and place the pin at the right spot</div>
         <p class="map-note" id="locNote" hidden></p>
         <button type="button" class="loc-cta" id="locCta">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -984,13 +984,13 @@
         clearTimeout(mapsTimer);
         var old = document.getElementById('gkMapsScript');
         if (old) old.remove();
-        mapsNote('Map load ho raha hai...', false);
+        mapsNote('Loading map...', false);
         fetch('/api/config')
           .then(function (r) { return r.json(); })
           .then(function (cfg) {
             if (!cfg.mapsKey) {
               mapsRequested = false;
-              mapsNote('Google Maps key set nahi hai. Server ke environment mein GOOGLE_MAPS_API_KEY daalein.', false);
+              mapsNote('Google Maps key is not set. Add GOOGLE_MAPS_API_KEY to the server environment.', false);
               return;
             }
             window.gkMapsReady = function () {
@@ -1001,7 +1001,7 @@
               mapsQueue = [];
             };
             window.gm_authFailure = function () {
-              mapsFailed('Google Maps key kaam nahi kar rahi. Key ki API restrictions, referrer aur billing check karein.');
+              mapsFailed('Google Maps key is not working. Check the API restrictions, referrer and billing for this key.');
             };
             if (window.google && window.google.maps) {
               window.gkMapsReady();
@@ -1013,15 +1013,15 @@
               '&libraries=places&callback=gkMapsReady';
             s.async = true;
             s.onerror = function () {
-              mapsFailed('Google Maps script load nahi hui. Internet, ad-blocker ya key restriction check karein.');
+              mapsFailed('Google Maps script did not load. Check your internet, ad blocker or key restrictions.');
             };
             document.head.appendChild(s);
             mapsTimer = setTimeout(function () {
-              if (!mapsLoaded) mapsFailed('Map load hone mein der lag rahi hai.');
+              if (!mapsLoaded) mapsFailed('Map is taking a long time to load.');
             }, 15000);
           })
           .catch(function () {
-            mapsFailed('Server se map ki settings nahi mili. Thodi der baad try karein.');
+            mapsFailed('Could not get map settings from the server. Please try again shortly.');
           });
       }
 
@@ -1067,7 +1067,7 @@
               list.hidden = preds.length === 0;
             }).catch(function () {
               hide();
-              api.note('Suggestions nahi aaye. Key par Places API (New) enabled hai ya nahi check karein.');
+              api.note('No suggestions returned. Check that Places API (New) is enabled for the key.');
             });
           }, 250);
         });
@@ -1117,7 +1117,7 @@
             if (status === 'OK' && results && results.length) {
               api.selection = describe(results, c);
             } else {
-              api.selection = { name: 'Map par chuni hui jagah', address: '', pin: '', city: '', district: '', state: '', lat: c.lat(), lng: c.lng() };
+              api.selection = { name: 'Selected map location', address: '', pin: '', city: '', district: '', state: '', lat: c.lat(), lng: c.lng() };
             }
             o.onChange(api.selection);
           });
@@ -1145,7 +1145,7 @@
           if (!geocoder) return;
           geocoder.geocode({ address: text, componentRestrictions: { country: 'IN' } }, function (results, status) {
             if (status !== 'OK' || !results[0]) {
-              o.onNote('Ye jagah nahi mili. Dusra naam ya PIN try karein.');
+              o.onNote('This place was not found. Try another name or PIN.');
               return;
             }
             o.onNote('');
@@ -1160,7 +1160,7 @@
               o.onNote('');
               moveTo(place.viewport, place.location);
             })
-            .catch(function () { o.onNote('Is jagah ki location nahi mili. Dusra suggestion chunein.'); });
+            .catch(function () { o.onNote('Could not find this place. Please choose another suggestion.'); });
         };
         api.note = o.onNote;
 
@@ -1216,15 +1216,15 @@
         };
 
         api.gps = function () {
-          if (!api.map) { api.refresh(); o.onNote('Map abhi load ho raha hai, thodi der baad try karein.'); return; }
-          if (!navigator.geolocation) { o.onNote('Is browser mein GPS support nahi hai.'); return; }
-          o.onNote('Aapki location dhoondh rahe hain...');
+          if (!api.map) { api.refresh(); o.onNote('Map is still loading. Please try again shortly.'); return; }
+          if (!navigator.geolocation) { o.onNote('This browser does not support GPS.'); return; }
+          o.onNote('Finding your location...');
           navigator.geolocation.getCurrentPosition(function (p) {
             o.onNote('');
             api.map.setCenter({ lat: p.coords.latitude, lng: p.coords.longitude });
             api.map.setZoom(17);
           }, function () {
-            o.onNote('Location access nahi mili. Area search karke chunein.');
+            o.onNote('Location access was not granted. Search for your area and select it.');
           }, { enableHighAccuracy: true, timeout: 10000 });
         };
         return api;
@@ -1314,7 +1314,7 @@
 
       confirmBtn.addEventListener('click', function () {
         if (!dpSel) {
-          showNote('dpNote', 'Pehle map par jagah chunein ya search karein.');
+          showNote('dpNote', 'First select a place on the map or search for one.');
           return;
         }
         var tag = tagInput.value.trim() || 'Home';
@@ -1478,7 +1478,7 @@
         }).then(function (r) {
           syncCustEmail();
           if (!r.ok) {
-            custEmailErr.textContent = r.data.error || 'Login nahi ho paya.';
+            custEmailErr.textContent = r.data.error || 'Could not log in.';
             custEmailErr.hidden = false;
             return;
           }
@@ -1515,7 +1515,7 @@
           .then(function (r) {
             syncSellerButton();
             if (!r.ok) {
-              sellerCreateErr.textContent = r.data.error || 'Account nahi ban paya.';
+              sellerCreateErr.textContent = r.data.error || 'Could not create account.';
               sellerCreateErr.hidden = false;
               return;
             }
@@ -1570,13 +1570,13 @@
         return fetch(path, opts)
           .then(function (res) {
             return res.json().catch(function () {
-              return { error: 'Server ne jawab nahi diya (code ' + res.status + '). Thodi der baad dobara try karein.' };
+              return { error: 'The server did not respond (code ' + res.status + '). Please try again shortly.' };
             }).then(function (data) {
               return { ok: res.ok, status: res.status, data: data };
             });
           })
           .catch(function () {
-            return { ok: false, status: 0, data: { error: 'Server se connect nahi ho paya. Thodi der baad try karein.' } };
+            return { ok: false, status: 0, data: { error: 'Could not connect to the server. Please try again shortly.' } };
           });
       }
 
@@ -1598,7 +1598,7 @@
             if (seq !== loginCheckSeq) return; // purana jawab, ignore
             sellerLoginBtn.disabled = !r.ok;
             if (!r.ok) {
-              sellerLoginErr.textContent = r.data.error || 'Login nahi ho paya.';
+              sellerLoginErr.textContent = r.data.error || 'Could not log in.';
               sellerLoginErr.hidden = false;
             }
           });
@@ -1636,7 +1636,7 @@
         }).then(function (r) {
           if (!r.ok) {
             syncSellerLogin();
-            sellerLoginErr.textContent = r.data.error || 'Login nahi ho paya.';
+            sellerLoginErr.textContent = r.data.error || 'Could not log in.';
             sellerLoginErr.hidden = false;
             return;
           }
@@ -1742,7 +1742,7 @@
       shopRegBtn.addEventListener('click', function () {
         var acc = currentAccount();
         if (!acc) {
-          shopErr.textContent = 'Pehle account banayein ya login karein.';
+          shopErr.textContent = 'Create an account or log in first.';
           shopErr.hidden = false;
           return;
         }
@@ -1761,7 +1761,7 @@
           .then(function (r) {
             syncShopButton();
             if (!r.ok) {
-              shopErr.textContent = r.data.error || 'Save nahi ho paya.';
+              shopErr.textContent = r.data.error || 'Could not save.';
               shopErr.hidden = false;
               return;
             }
@@ -1780,7 +1780,7 @@
           function (f) { f.value = ''; }
         );
         shopTerms.checked = true;
-        shopMapBox.textContent = 'Abhi koi location nahi chuni gayi';
+        shopMapBox.textContent = 'No location selected yet';
         shopMapBox.classList.add('empty');
         syncShopButton();
       });
@@ -1831,7 +1831,7 @@
       // Select this address: shop form mein save karke wapas jaata hai
       locCta.addEventListener('click', function () {
         if (!locSel) {
-          showNote('locNote', 'Pehle map par jagah chunein ya search karein.');
+          showNote('locNote', 'First select a place on the map or search for one.');
           return;
         }
         shopMapBox.textContent = locSel.name + ' — ' + locSel.address + ' (' + locSel.lat.toFixed(5) + ', ' + locSel.lng.toFixed(5) + ')';
@@ -1841,11 +1841,11 @@
 
       // Search box ke andar examples ek ek karke badalte hain
       var SEARCH_EXAMPLES = [
-        'Area ya mohalla ka naam, jaise Bigbara',
-        'Landmark, jaise bus stand ya school',
-        'PIN code, jaise 263153',
-        'Coordinates, jaise 28.9606, 79.4188',
-        'Gali ya colony ka naam'
+        'Area or locality name, e.g. Bigbara',
+        'Landmark, e.g. bus stand or school',
+        'PIN code, e.g. 263153',
+        'Coordinates, e.g. 28.9606, 79.4188',
+        'Street or colony name'
       ];
       function cyclePlaceholder(input) {
         var i = 0;

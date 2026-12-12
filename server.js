@@ -11,7 +11,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const DATABASE_URL = process.env.DATABASE_URL;
 
 if (!DATABASE_URL) {
-  console.error('DATABASE_URL set nahi hai. .env file ya hosting ki environment variables check karein.');
+  console.error('DATABASE_URL is not set. Check the .env file or your hosting environment variables.');
   if (require.main === module) process.exit(1);
 }
 
@@ -135,10 +135,10 @@ app.post('/api/accounts/save', wrap(async function (req, res) {
   const id = clean(req.body.id) || null;
 
   if (!EMAIL_RE.test(email)) {
-    return res.status(400).json({ error: 'Sahi email likhein.' });
+    return res.status(400).json({ error: 'Please enter a valid email.' });
   }
   if (!password) {
-    return res.status(400).json({ error: 'Password likhein.' });
+    return res.status(400).json({ error: 'Please enter a password.' });
   }
 
   const taken = await pool.query(
@@ -146,7 +146,7 @@ app.post('/api/accounts/save', wrap(async function (req, res) {
     [email, id]
   );
   if (taken.rowCount) {
-    return res.status(409).json({ error: 'Ye email pehle se account mein hai. Login karein.' });
+    return res.status(409).json({ error: 'This email already has an account. Please log in.' });
   }
 
   const hash = await hashPassword(password);
@@ -172,7 +172,7 @@ app.post('/api/accounts/login', wrap(async function (req, res) {
   await ensureSchema();
   const raw = clean(req.body.identifier);
   const password = typeof req.body.password === 'string' ? req.body.password : '';
-  const fail = { error: 'Email/mobile ya password galat hai.' };
+  const fail = { error: 'Email/mobile or password is incorrect.' };
 
   if (!raw || !password) {
     return res.status(401).json(fail);
@@ -201,7 +201,7 @@ app.get('/api/accounts/:id', wrap(async function (req, res) {
   await ensureSchema();
   const result = await pool.query('SELECT * FROM accounts WHERE id = $1', [clean(req.params.id)]);
   if (!result.rowCount) {
-    return res.status(404).json({ error: 'Account nahi mila.' });
+    return res.status(404).json({ error: 'Account not found.' });
   }
   res.json({ account: toPublic(result.rows[0]) });
 }));
@@ -213,7 +213,7 @@ app.put('/api/accounts/:id/shop', wrap(async function (req, res) {
   const mobile = digits(req.body.mobile);
 
   if (mobile.length !== 10) {
-    return res.status(400).json({ error: 'Sahi 10 digit ka mobile number likhein.' });
+    return res.status(400).json({ error: 'Please enter a valid 10-digit mobile number.' });
   }
 
   const taken = await pool.query(
@@ -221,7 +221,7 @@ app.put('/api/accounts/:id/shop', wrap(async function (req, res) {
     [mobile, id]
   );
   if (taken.rowCount) {
-    return res.status(409).json({ error: 'Ye mobile number pehle se kisi account mein hai.' });
+    return res.status(409).json({ error: 'This mobile number is already linked to an account.' });
   }
 
   const updated = await pool.query(
@@ -236,25 +236,25 @@ app.put('/api/accounts/:id/shop', wrap(async function (req, res) {
     ]
   );
   if (!updated.rowCount) {
-    return res.status(404).json({ error: 'Account nahi mila. Dobara login karein.' });
+    return res.status(404).json({ error: 'Account not found. Please log in again.' });
   }
   res.json({ account: toPublic(updated.rows[0]) });
 }));
 
 app.use('/api', function (req, res) {
-  res.status(404).json({ error: 'Route nahi mila.' });
+  res.status(404).json({ error: 'Route not found.' });
 });
 
 // eslint-disable-next-line no-unused-vars
 app.use(function (err, req, res, next) {
   if (err.type === 'entity.parse.failed') {
-    return res.status(400).json({ error: 'Data sahi format mein nahi hai.' });
+    return res.status(400).json({ error: 'Data is not in the correct format.' });
   }
   if (err.code === '23505') {
-    return res.status(409).json({ error: 'Ye email ya mobile pehle se kisi account mein hai.' });
+    return res.status(409).json({ error: 'This email or mobile is already linked to an account.' });
   }
   console.error('Server error:', err.message);
-  res.status(500).json({ error: 'Server mein problem hai. Thodi der baad try karein.' });
+  res.status(500).json({ error: 'Server error. Please try again shortly.' });
 });
 
 module.exports = app;
@@ -262,9 +262,9 @@ module.exports = app;
 // Render par "node server.js" se direct chalta hai; Vercel par api/index.js ise import karta hai
 if (require.main === module) {
   app.listen(PORT, function () {
-    console.log('Gokshu server chal raha hai: http://localhost:' + PORT);
+    console.log('Gokshu server is running at: http://localhost:' + PORT);
     ensureSchema()
       .then(function () { console.log('Database ready (accounts table).'); })
-      .catch(function (err) { console.error('Database se connect nahi hua:', err.message); });
+      .catch(function (err) { console.error('Could not connect to the database:', err.message); });
   });
 }
