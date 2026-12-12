@@ -3257,3 +3257,18 @@ section[data-screen="Customer"] h3 {
     padding-bottom: 20px;
   }
 }
+
+/* Desktop: Location, Enter Address and customer home use the same phone device frame */
+@media (min-width: 601px) {
+  .auth-overlay > .home-screen,
+  .auth-overlay > .addr-screen,
+  .auth-overlay > .loc-screen {
+    width: 390px;
+    height: min(844px, 92vh);
+    max-height: none;
+    border: 12px solid #0f172a;
+    border-radius: 44px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+}
