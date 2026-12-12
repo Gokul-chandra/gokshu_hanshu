@@ -2613,3 +2613,102 @@ textarea {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* =====================================================================
+   COMMON LAYOUT SYSTEM: sab role screens ek hi grid, radius, spacing
+   aur scroll rules par chalte hain. Desktop par centered card,
+   mobile par full screen.
+   ===================================================================== */
+:root {
+  --sheet-radius: 18px;
+  --sheet-pad: 26px;
+  --sheet-shadow: 0 24px 60px rgba(6, 26, 74, 0.35);
+  --sheet-simple: 440px;   /* login, customer, admin, summary */
+  --sheet-form: 600px;     /* seller registration */
+  --sheet-shop: 980px;     /* shop registration (2 columns) */
+  --sheet-app: 430px;      /* delivery partner, location (phone style) */
+}
+
+/* Overlay: tall content bhi scroll ho, kuch kat kar na jaye */
+.auth-overlay {
+  padding: 28px 16px;
+  align-items: flex-start;
+}
+.auth-overlay > .screen {
+  margin: auto;
+}
+
+/* Simple cards */
+.auth-card,
+.auth-admin,
+.sum-card {
+  border-radius: var(--sheet-radius);
+  padding: var(--sheet-pad);
+  box-shadow: var(--sheet-shadow);
+  max-height: none;
+  overflow: visible;
+}
+.auth-card:not(.wide):not(.shop-screen):not(.sum-card):not(.auth-admin),
+.auth-admin,
+.sum-card {
+  width: min(var(--sheet-simple), 100%);
+}
+
+/* Seller registration */
+.auth-card.wide {
+  width: min(var(--sheet-form), 100%);
+}
+
+/* Shop registration: 2 columns, bina kate poora dikhe */
+.shop-screen {
+  width: min(var(--sheet-shop), 100%);
+  max-height: none;
+  overflow: visible;
+  border-radius: var(--sheet-radius);
+  padding: 0;
+}
+
+/* Phone style screens */
+.auth-full {
+  width: min(var(--sheet-app), 100%);
+  border-radius: var(--sheet-radius);
+}
+
+/* Headings ek jaise */
+.auth-card h3,
+.auth-admin h3,
+.sum-title,
+.shop-form-head h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Mobile: har screen full-screen, shadow aur round corners nahi */
+@media (max-width: 600px) {
+  .auth-overlay {
+    padding: 0;
+  }
+  .auth-overlay > .screen {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .auth-card:not(.shop-screen),
+  .auth-admin,
+  .sum-card,
+  .auth-card.wide {
+    width: 100%;
+  }
+  .auth-full {
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .shop-screen {
+    border-radius: 0;
+  }
+}
