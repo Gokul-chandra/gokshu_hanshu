@@ -2214,6 +2214,52 @@ textarea {
   margin-top: -4px;
 }
 
+/* ---------- My Profile panel ---------- */
+.profile-panel {
+  padding: 32px 36px;
+  max-width: 720px;
+  font-family: "Inter", system-ui, sans-serif;
+}
+.pp-head h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #111d3a;
+}
+.pp-head p {
+  font-size: 14px;
+  color: #5b6b86;
+  margin-top: 4px;
+}
+.pp-card {
+  margin-top: 22px;
+  background: #fff;
+  border: 1px solid #e3e8f2;
+  border-radius: 14px;
+  padding: 6px 22px;
+  box-shadow: 0 2px 8px rgba(11, 42, 111, 0.05);
+}
+.pp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eef1f7;
+  font-size: 14px;
+}
+.pp-row:last-child {
+  border-bottom: none;
+}
+.pp-row span {
+  color: #5b6b86;
+}
+.pp-row strong {
+  color: #111d3a;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Content placeholder ---------- */
 .content {
   padding: 24px;

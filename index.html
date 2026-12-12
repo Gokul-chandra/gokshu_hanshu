@@ -238,7 +238,7 @@
       </div>
 
       <nav class="dnav">
-        <a class="ditem active" href="#" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a>
+        <a class="ditem active" href="#" id="dashHome" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a>
       </nav>
 
       <div class="dsec">
@@ -269,7 +269,7 @@
       <div class="dsec">
         <div class="dlabel">INFORMATION</div>
         <nav class="dnav">
-          <a class="ditem" href="#"><span class="davatar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>My Profile</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a class="ditem" href="#" id="dashProfile"><span class="davatar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>My Profile</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
           <a class="ditem" href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 2.5"/></svg><span>Settings</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
         </nav>
       </div>
@@ -282,7 +282,25 @@
 
     <div class="dmain">
       <div class="dtop"></div>
-      <div class="dbody"></div>
+      <div class="dbody">
+        <section class="profile-panel" id="profilePanel" hidden>
+          <div class="pp-head">
+            <h2>My Profile</h2>
+            <p>Account create karte waqt di gayi details</p>
+          </div>
+          <div class="pp-card">
+            <div class="pp-row"><span>Shop / Business Name</span><strong data-prof="shop"></strong></div>
+            <div class="pp-row"><span>Owner's Full Name</span><strong data-prof="owner"></strong></div>
+            <div class="pp-row"><span>Primary Mobile Number</span><strong data-prof="mobile"></strong></div>
+            <div class="pp-row"><span>Business Email Address</span><strong data-prof="email"></strong></div>
+            <div class="pp-row"><span>Shop Address (Line 1)</span><strong data-prof="address"></strong></div>
+            <div class="pp-row"><span>City</span><strong data-prof="city"></strong></div>
+            <div class="pp-row"><span>Pincode</span><strong data-prof="pin"></strong></div>
+            <div class="pp-row"><span>Map se chuni hui location</span><strong data-prof="map"></strong></div>
+            <div class="pp-row"><span>Manual location</span><strong data-prof="manual"></strong></div>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 
@@ -867,6 +885,48 @@
         dashboard.hidden = false;
         window.scrollTo(0, 0);
       });
+      // My Profile shows the details entered at account creation
+      var profilePanel = document.getElementById('profilePanel');
+      function setActiveItem(el) {
+        document.querySelectorAll('#dashboard .ditem').forEach(function (a) {
+          a.classList.remove('active');
+          a.removeAttribute('aria-current');
+        });
+        el.classList.add('active');
+        el.setAttribute('aria-current', 'page');
+      }
+      function fillProfile() {
+        function v(id) {
+          return document.getElementById(id).value.trim();
+        }
+        var mob = v('shopMobile');
+        var values = {
+          shop: v('shopName') || '—',
+          owner: v('shopOwner') || '—',
+          mobile: mob ? '+91 ' + mob : '—',
+          email: v('shopEmail') || '—',
+          address: v('shopAddress') || '—',
+          city: v('shopCity') || '—',
+          pin: v('shopPin') || '—',
+          map: shopMapBox.classList.contains('empty') ? '—' : shopMapBox.textContent,
+          manual: document.querySelector('.shop-form input.opt').value.trim() || '—'
+        };
+        document.querySelectorAll('[data-prof]').forEach(function (el) {
+          el.textContent = values[el.getAttribute('data-prof')];
+        });
+      }
+      document.getElementById('dashProfile').addEventListener('click', function (e) {
+        e.preventDefault();
+        fillProfile();
+        profilePanel.hidden = false;
+        setActiveItem(this);
+      });
+      document.getElementById('dashHome').addEventListener('click', function (e) {
+        e.preventDefault();
+        profilePanel.hidden = true;
+        setActiveItem(this);
+      });
+
       document.getElementById('dashLogout').addEventListener('click', function () {
         dashboard.hidden = true;
         topNav.hidden = false;
