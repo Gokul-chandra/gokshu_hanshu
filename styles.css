@@ -2547,3 +2547,69 @@ textarea {
 .dp-edit:hover {
   background: #0a2360;
 }
+
+/* ---------- Search hints and map status ---------- */
+.search-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #6b7790;
+}
+.search-hint-page {
+  margin: 0 12px 6px;
+  position: relative;
+  z-index: 5;
+}
+.map-retry {
+  margin-left: 6px;
+  padding: 3px 10px;
+  border: 1px solid #b45309;
+  border-radius: 999px;
+  background: #fff;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.map-retry:hover {
+  background: #fff7ed;
+}
+.dp-add {
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  border: 1px solid #0b2a6f;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b2a6f;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.dp-add:hover {
+  background: #f1f5fc;
+}
+
+/* ---------- Seller registration: cleaner look ---------- */
+.auth-card.wide {
+  border-radius: 18px;
+}
+.auth-card.wide input:focus {
+  outline: none;
+  border-color: #0b2a6f;
+  box-shadow: 0 0 0 3px rgba(11, 42, 111, 0.15);
+}
+.auth-card.wide .sl-error {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fff5f5;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.auth-card.wide .btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

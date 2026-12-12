@@ -92,6 +92,7 @@
                 <div class="dp-selected-label">SELECTED DELIVERY ADDRESS</div>
                 <div class="dp-saved-place" id="dpSavedPlace"></div>
                 <button type="button" class="dp-edit" id="dpEdit">Edit location</button>
+                <button type="button" class="dp-add" id="dpAdd">+ Add new location</button>
               </div>
 
               <!-- Search area -->
@@ -103,6 +104,7 @@
                 <input type="text" id="dpSearch" placeholder="Search area, street, landmark, or PIN..." aria-label="Search area, street, landmark, or PIN" autocomplete="off" />
               </label>
               <ul class="sugg" id="dpSugg" hidden></ul>
+              <p class="search-hint">Search karein: area, mohalla, landmark, PIN, ya coordinates (jaise 28.9606, 79.4188)</p>
 
               <!-- Current location -->
               <button type="button" class="dp-current" id="dpCurrent">
@@ -572,6 +574,7 @@
         </label>
       </div>
       <ul class="sugg sugg-page" id="locSugg" hidden></ul>
+      <p class="search-hint search-hint-page">Search karein: area, mohalla, landmark, PIN, ya coordinates (jaise 28.9606, 79.4188)</p>
 
       <div class="loc-sub">
         <span class="loc-brand">
@@ -668,40 +671,81 @@
         el.appendChild(area);
         el.appendChild(coords);
       }
-      function mapsNote(msg) {
-        showNote('dpNote', msg);
-        showNote('locNote', msg);
+      // Status ya error dono notes mein; canRetry par Retry button bhi aata hai
+      function mapsNote(msg, canRetry) {
+        ['dpNote', 'locNote'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = msg || '';
+          el.hidden = !msg;
+          if (msg && canRetry) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'map-retry';
+            b.textContent = 'Retry';
+            b.addEventListener('click', function () { loadGoogleMaps(true); });
+            el.appendChild(document.createTextNode(' '));
+            el.appendChild(b);
+          }
+        });
       }
       function whenMapsReady(fn) {
         if (mapsLoaded) fn();
         else mapsQueue.push(fn);
       }
-      // Server se key lekar Google Maps script load karta hai
-      function loadGoogleMaps() {
+      var mapsRequested = false;
+      var mapsTimer = null;
+      function mapsFailed(msg) {
+        clearTimeout(mapsTimer);
+        mapsRequested = false;
+        mapsNote(msg, true);
+      }
+      // Server se key lekar Google Maps script load karta hai; Retry bhi yahin se
+      function loadGoogleMaps(isRetry) {
+        if (mapsLoaded) return;
+        if (mapsRequested && !isRetry) return;
+        mapsRequested = true;
+        clearTimeout(mapsTimer);
+        var old = document.getElementById('gkMapsScript');
+        if (old) old.remove();
+        mapsNote('Map load ho raha hai...', false);
         fetch('/api/config')
           .then(function (r) { return r.json(); })
           .then(function (cfg) {
             if (!cfg.mapsKey) {
-              mapsNote('Google Maps key set nahi hai. Server ke environment mein GOOGLE_MAPS_API_KEY daalein.');
+              mapsRequested = false;
+              mapsNote('Google Maps key set nahi hai. Server ke environment mein GOOGLE_MAPS_API_KEY daalein.', false);
               return;
             }
             window.gkMapsReady = function () {
+              clearTimeout(mapsTimer);
               mapsLoaded = true;
+              mapsNote('', false);
               mapsQueue.forEach(function (fn) { fn(); });
               mapsQueue = [];
             };
             window.gm_authFailure = function () {
-              mapsNote('Google Maps key kaam nahi kar rahi. Key ki restrictions aur billing check karein.');
+              mapsFailed('Google Maps key kaam nahi kar rahi. Key ki API restrictions, referrer aur billing check karein.');
             };
+            if (window.google && window.google.maps) {
+              window.gkMapsReady();
+              return;
+            }
             var s = document.createElement('script');
+            s.id = 'gkMapsScript';
             s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(cfg.mapsKey) +
               '&libraries=places&callback=gkMapsReady';
             s.async = true;
-            s.onerror = function () { mapsNote('Google Maps load nahi ho paya. Internet check karein.'); };
+            s.onerror = function () {
+              mapsFailed('Google Maps script load nahi hui. Internet, ad-blocker ya key restriction check karein.');
+            };
             document.head.appendChild(s);
+            mapsTimer = setTimeout(function () {
+              if (!mapsLoaded) mapsFailed('Map load hone mein der lag rahi hai.');
+            }, 15000);
           })
           .catch(function () {
-            mapsNote('Server se map ki settings nahi mili. Thodi der baad try karein.');
+            mapsFailed('Server se map ki settings nahi mili. Thodi der baad try karein.');
           });
       }
 
@@ -962,6 +1006,15 @@
       // Edit par map wala picker phir se khulta hai
       dpEdit.addEventListener('click', function (e) {
         e.stopPropagation();
+        wrap.classList.remove('saved-view');
+        wrap.classList.remove('dismissed');
+        setOpen(true);
+      });
+      // Naya location: map khali state se shuru hota hai
+      document.getElementById('dpAdd').addEventListener('click', function (e) {
+        e.stopPropagation();
+        dpSel = null;
+        searchInput.value = '';
         wrap.classList.remove('saved-view');
         wrap.classList.remove('dismissed');
         setOpen(true);
@@ -1459,6 +1512,25 @@
         shopMapBox.classList.remove('empty');
         goBack();
       });
+
+      // Search box ke andar examples ek ek karke badalte hain
+      var SEARCH_EXAMPLES = [
+        'Area ya mohalla ka naam, jaise Bigbara',
+        'Landmark, jaise bus stand ya school',
+        'PIN code, jaise 263153',
+        'Coordinates, jaise 28.9606, 79.4188',
+        'Gali ya colony ka naam'
+      ];
+      function cyclePlaceholder(input) {
+        var i = 0;
+        input.placeholder = 'Search: ' + SEARCH_EXAMPLES[0];
+        setInterval(function () {
+          i = (i + 1) % SEARCH_EXAMPLES.length;
+          input.placeholder = 'Search: ' + SEARCH_EXAMPLES[i];
+        }, 2500);
+      }
+      cyclePlaceholder(searchInput);
+      cyclePlaceholder(locSearch);
 
       loadGoogleMaps();
     })();
