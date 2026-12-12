@@ -319,10 +319,10 @@
       <label class="lbl">MOBILE NUMBER *</label>
       <div class="phone">
         <span class="cc">+91</span>
-        <input type="tel" placeholder="10-digit mobile number" />
+        <input type="tel" id="mobileInput" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" />
       </div>
 
-      <button type="button" class="btn-primary btn-block" data-next="Location">Login with Mobile &rarr;</button>
+      <button type="button" class="btn-primary btn-block" id="loginMobileBtn" data-next="Location" hidden>Login with Mobile &rarr;</button>
 
       <div class="or">OR</div>
       <button type="button" class="btn-google"><span class="g-logo">G</span> Continue with Google</button>
@@ -574,6 +574,14 @@
         if (target === overlay || (target.closest && target.closest('[data-close]'))) {
           closeScreen();
         }
+      });
+
+      // Login with Mobile stays hidden until a 10-digit number is typed
+      var mobileInput = document.getElementById('mobileInput');
+      var loginMobileBtn = document.getElementById('loginMobileBtn');
+      mobileInput.addEventListener('input', function () {
+        mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+        loginMobileBtn.hidden = mobileInput.value.length !== 10;
       });
 
       // Segment tabs: only one active per group
