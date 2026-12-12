@@ -3244,3 +3244,16 @@ section[data-screen="Customer"] h3 {
 
 .auth-overlay > .cust-card.cust-phone > :not(.cust-top) { width: auto; }
 .auth-overlay > .cust-card.cust-phone .cust-top { width: auto; }
+
+/* Desktop: Customer phone screen shown as a phone-sized device */
+@media (min-width: 601px) {
+  .auth-overlay > .cust-card.cust-phone {
+    width: 390px;
+    height: min(844px, 92vh);
+    max-height: none;
+    border: 12px solid #0f172a;
+    border-radius: 44px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    padding-bottom: 20px;
+  }
+}
