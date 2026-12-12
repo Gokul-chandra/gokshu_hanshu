@@ -11,13 +11,13 @@ const PORT = Number(process.env.PORT) || 3000;
 const DATABASE_URL = process.env.DATABASE_URL;
 
 if (!DATABASE_URL) {
-  console.error('DATABASE_URL set nahi hai. .env file check karein.');
-  process.exit(1);
+  console.error('DATABASE_URL set nahi hai. .env file ya hosting ki environment variables check karein.');
+  if (require.main === module) process.exit(1);
 }
 
 // Neon ki connection string ke sslmode/channel_binding hata kar SSL seedha set karte hain
 const pool = new Pool({
-  connectionString: DATABASE_URL.replace(/\?.*$/, ''),
+  connectionString: (DATABASE_URL || '').replace(/\?.*$/, ''),
   ssl: { rejectUnauthorized: true },
   max: 5
 });
@@ -248,9 +248,14 @@ app.use(function (err, req, res, next) {
   res.status(500).json({ error: 'Server mein problem hai. Thodi der baad try karein.' });
 });
 
-app.listen(PORT, function () {
-  console.log('Gokshu server chal raha hai: http://localhost:' + PORT);
-  ensureSchema()
-    .then(function () { console.log('Database ready (accounts table).'); })
-    .catch(function (err) { console.error('Database se connect nahi hua:', err.message); });
-});
+module.exports = app;
+
+// Render par "node server.js" se direct chalta hai; Vercel par api/index.js ise import karta hai
+if (require.main === module) {
+  app.listen(PORT, function () {
+    console.log('Gokshu server chal raha hai: http://localhost:' + PORT);
+    ensureSchema()
+      .then(function () { console.log('Database ready (accounts table).'); })
+      .catch(function (err) { console.error('Database se connect nahi hua:', err.message); });
+  });
+}
