@@ -1957,6 +1957,29 @@ textarea {
   background: #f1f4fb;
 }
 
+/* ---------- Icon-only map picker button ---------- */
+.sf-pin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #d5dbe8;
+  background: #fff;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.sf-pin:hover {
+  background: #f1f4fb;
+}
+.sf-pin svg {
+  width: 18px;
+  height: 18px;
+}
+
 /* ---------- Content placeholder ---------- */
 .content {
   padding: 24px;
