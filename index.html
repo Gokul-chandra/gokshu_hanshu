@@ -300,7 +300,7 @@
         <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span>
       </div>
 
-      <button type="button" class="af-cta">Get Started &rarr;</button>
+      <button type="button" class="af-cta" data-next="Location">Get Started &rarr;</button>
     </section>
 
     <!-- Customer: sign in -->
@@ -322,10 +322,76 @@
         <input type="tel" placeholder="10-digit mobile number" />
       </div>
 
-      <button type="button" class="btn-primary btn-block">Login with Mobile &rarr;</button>
+      <button type="button" class="btn-primary btn-block" data-next="Location">Login with Mobile &rarr;</button>
 
       <div class="or">OR</div>
       <button type="button" class="btn-google"><span class="g-logo">G</span> Continue with Google</button>
+    </section>
+
+    <!-- Location: pin the delivery address (opens after Login / Get Started) -->
+    <section class="auth-full loc-screen screen" data-screen="Location" hidden>
+      <div class="loc-top">
+        <button type="button" class="loc-back" data-back aria-label="Back">&larr;</button>
+        <label class="loc-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="text" placeholder="Search area, street, colony, or PIN" aria-label="Search area, street, colony, or PIN" />
+        </label>
+      </div>
+
+      <div class="loc-sub">
+        <span class="loc-brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Gokshu Delivery
+        </span>
+        <span>Step 1 of 2</span>
+      </div>
+
+      <div class="loc-map">
+        <svg class="map-art" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="520" fill="#d6e8cc"/>
+          <path d="M-20 300 C 90 280, 150 330, 230 310 S 360 270, 420 300 L420 340 C 340 330, 280 370, 200 360 S 60 380, -20 350 Z" fill="#b9dcf0"/>
+          <path d="M-20 90 C 80 110, 140 60, 220 80 S 340 120, 420 90" fill="none" stroke="#ffffff" stroke-width="12"/>
+          <path d="M160 -10 L 170 530" fill="none" stroke="#ffffff" stroke-width="9"/>
+          <path d="M-20 430 C 100 410, 200 460, 420 420" fill="none" stroke="#f7dd86" stroke-width="13"/>
+          <path d="M280 -10 C 260 120, 310 260, 290 420 S 300 520, 300 530" fill="none" stroke="#ffffff" stroke-width="8"/>
+          <path d="M-20 200 L 420 240" fill="none" stroke="#ffffff" stroke-width="7"/>
+          <g fill="#5b6b86" font-size="13" font-family="Segoe UI, Arial, sans-serif">
+            <text x="40" y="70">Haripura</text>
+            <text x="250" y="160">Halduchaur</text>
+            <text x="60" y="260">Gularbhoj</text>
+            <text x="250" y="390">Dibdiba</text>
+          </g>
+        </svg>
+
+        <div class="loc-hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+          Tap map or drag pin to set doorstep
+        </div>
+
+        <div class="loc-pin" aria-hidden="true">
+          <svg viewBox="0 0 34 44"><path d="M17 1C8 1 1 8 1 17c0 12 16 26 16 26s16-14 16-26C33 8 26 1 17 1z" fill="#1d4ed8" stroke="#fff" stroke-width="2"/><circle cx="17" cy="17" r="6" fill="#f5c518"/></svg>
+        </div>
+
+        <button type="button" class="loc-gps">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="12" x2="5" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="19" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Use Current GPS
+        </button>
+
+        <div class="loc-zoom">
+          <button type="button" aria-label="Zoom in">+</button>
+          <button type="button" aria-label="Zoom out">&minus;</button>
+        </div>
+      </div>
+
+      <div class="loc-sheet">
+        <div class="loc-handle"></div>
+        <h4>Pin Your Delivery Location</h4>
+        <p>Tap "Use Current GPS", search your street above, or tap on the map to set your doorstep for delivery.</p>
+        <button type="button" class="loc-cta" data-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Select this address
+        </button>
+      </div>
     </section>
 
     <!-- Admin Panel: admin login -->
@@ -461,10 +527,15 @@
       var overlay = document.getElementById('authOverlay');
       var screens = overlay.querySelectorAll('.screen');
 
-      function openScreen(role) {
+      var prevRole = null;
+      function showScreen(role) {
         screens.forEach(function (s) {
           s.hidden = s.getAttribute('data-screen') !== role;
         });
+      }
+      function openScreen(role) {
+        prevRole = null;
+        showScreen(role);
         overlay.classList.add('open');
         overlay.setAttribute('aria-hidden', 'false');
       }
@@ -480,9 +551,27 @@
         });
       });
 
-      // Backdrop click or any [data-close] button closes the page
+      // Navigation inside the overlay: data-next moves forward, data-back returns,
+      // data-close or a backdrop click closes the whole overlay
       overlay.addEventListener('click', function (e) {
-        if (e.target === overlay || (e.target.closest && e.target.closest('[data-close]'))) {
+        var target = e.target;
+        var nextBtn = target.closest && target.closest('[data-next]');
+        var backBtn = target.closest && target.closest('[data-back]');
+        if (nextBtn) {
+          prevRole = overlay.querySelector('.screen:not([hidden])').getAttribute('data-screen');
+          showScreen(nextBtn.getAttribute('data-next'));
+          return;
+        }
+        if (backBtn) {
+          if (prevRole) {
+            showScreen(prevRole);
+            prevRole = null;
+          } else {
+            closeScreen();
+          }
+          return;
+        }
+        if (target === overlay || (target.closest && target.closest('[data-close]'))) {
           closeScreen();
         }
       });
