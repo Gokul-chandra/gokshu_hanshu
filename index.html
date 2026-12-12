@@ -344,6 +344,7 @@
           <input class="inp" type="password" id="sellerLoginPass" placeholder="Password *" />
           <span class="eye" aria-hidden="true">&#128065;</span>
         </div>
+        <p class="sl-error" id="sellerLoginErr" hidden>Email ya password galat hai. Wahi email aur password use karein jo account banate waqt diya tha.</p>
         <button type="button" class="btn-primary btn-block btn-lg" id="sellerLoginBtn" disabled>Login with Email &amp; Password</button>
       </div>
     </section>
@@ -804,6 +805,7 @@
         el.addEventListener('input', syncSellerButton);
       });
       sellerRegBtn.addEventListener('click', function () {
+        registered = { email: sellerEmail.value.trim(), pass: sellerPass.value };
         shopEmail.value = sellerEmail.value.trim();
         syncShopButton();
       });
@@ -818,8 +820,20 @@
       var sellerLoginPass = document.getElementById('sellerLoginPass');
       var sellerLoginBtn = document.getElementById('sellerLoginBtn');
 
+      // Credentials used when the seller account was created (kept in memory only)
+      var registered = { email: '', pass: '' };
+      var sellerLoginErr = document.getElementById('sellerLoginErr');
+
+      function loginMatches() {
+        return registered.pass !== '' &&
+          sellerLoginEmail.value.trim().toLowerCase() === registered.email.toLowerCase() &&
+          sellerLoginPass.value === registered.pass;
+      }
       function syncSellerLogin() {
-        sellerLoginBtn.disabled = !(sellerLoginEmail.value.trim() && sellerLoginPass.value);
+        var filled = sellerLoginEmail.value.trim() && sellerLoginPass.value;
+        var ok = loginMatches();
+        sellerLoginBtn.disabled = !ok;
+        sellerLoginErr.hidden = !filled || ok;
       }
       function showSellerView(view) {
         var isLogin = view === 'login';
@@ -845,6 +859,7 @@
       var dashboard = document.getElementById('dashboard');
       var topNav = document.querySelector('header.navbar');
       sellerLoginBtn.addEventListener('click', function () {
+        if (!loginMatches()) return;
         closeScreen();
         setOpen(false);
         setAccOpen(false);

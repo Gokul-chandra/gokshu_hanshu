@@ -2206,6 +2206,14 @@ textarea {
   }
 }
 
+/* ---------- Seller login error ---------- */
+.sl-error {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #b42318;
+  margin-top: -4px;
+}
+
 /* ---------- Content placeholder ---------- */
 .content {
   padding: 24px;
