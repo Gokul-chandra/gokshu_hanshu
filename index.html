@@ -229,6 +229,124 @@
     <p class="preview-note">Navbar preview. Browser width badhakar responsive behaviour dekh sakte hain.</p>
   </main>
 
+  <!-- Role pages: opened from the Account menu -->
+  <div class="auth-overlay" id="authOverlay" aria-hidden="true">
+
+    <!-- Seller: Create Seller Account -->
+    <section class="auth-card wide screen" data-screen="Seller" hidden>
+      <div class="ac-head">
+        <div class="ac-head-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ac-head-text">
+          <h3>Create Seller Account</h3>
+          <p>Register with Email &amp; Password</p>
+        </div>
+        <button type="button" class="ac-close" data-close aria-label="Close">&times;</button>
+      </div>
+
+      <div class="seg">
+        <button type="button" data-tab>Login</button>
+        <button type="button" data-tab class="active">Create Account</button>
+      </div>
+
+      <div class="steps">
+        <span class="step active"><span class="check">&#10003;</span> EMAIL &amp; PASSWORD</span>
+        <span class="step-line"></span>
+        <span class="step"><span class="check">&#10003;</span> BUSINESS DETAILS</span>
+      </div>
+
+      <input class="inp" type="email" placeholder="Email ID *" />
+      <div class="inp-wrap">
+        <input class="inp" type="password" placeholder="Create Password *" />
+        <span class="eye" aria-hidden="true">&#128065;</span>
+      </div>
+      <div class="inp-wrap">
+        <input class="inp" type="password" placeholder="Confirm Password *" />
+        <span class="eye" aria-hidden="true">&#128065;</span>
+      </div>
+
+      <p class="terms">By continuing, I agree to Gokshu's <a href="#">Terms of Use</a> &amp; <a href="#">Privacy Policy</a>.</p>
+
+      <div class="row-between">
+        <button type="button" class="btn-primary btn-auto">Register &amp; Continue &rarr;</button>
+        <a href="#" class="link-blue">Already registered? Login</a>
+      </div>
+
+      <div class="or">OR</div>
+      <button type="button" class="btn-google"><span class="g-logo">G</span> Continue with Google</button>
+    </section>
+
+    <!-- Delivery Partner: welcome screen -->
+    <section class="auth-full screen" data-screen="Delivery Partner" hidden>
+      <button type="button" class="af-back" data-close aria-label="Back">&larr;</button>
+
+      <div class="af-top">
+        <svg class="af-scooter" viewBox="0 0 120 80" aria-hidden="true">
+          <rect x="18" y="20" width="26" height="18" rx="2" fill="#f5c518"/>
+          <path d="M20 22h22M20 27h14" stroke="#0b2a6f" stroke-width="2"/>
+          <path d="M48 52h30l-4-18H54z" fill="#fff"/>
+          <circle cx="84" cy="14" r="6" fill="#fff"/>
+          <path d="M74 52l8-22 10 2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="62" r="9" fill="#fff"/><circle cx="50" cy="62" r="4" fill="#0b2a6f"/>
+          <circle cx="98" cy="62" r="9" fill="#fff"/><circle cx="98" cy="62" r="4" fill="#0b2a6f"/>
+        </svg>
+        <h2 class="af-brand">GOKSHU</h2>
+        <p class="af-role">Delivery Partner</p>
+        <p class="af-tag">Deliver More,<br />Earn More</p>
+      </div>
+
+      <div class="af-city" aria-hidden="true">
+        <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span>
+      </div>
+
+      <button type="button" class="af-cta">Get Started &rarr;</button>
+    </section>
+
+    <!-- Customer: sign in -->
+    <section class="auth-card screen" data-screen="Customer" hidden>
+      <h3>Sign in to Gokshu</h3>
+      <p class="sub">Log in using your Mobile Number or Email ID. Your login and current delivery location will be saved to your Profile.</p>
+
+      <div class="seg seg-pill">
+        <button type="button" data-tab class="active">Mobile Number</button>
+        <button type="button" data-tab>Email ID</button>
+      </div>
+
+      <label class="lbl">YOUR NAME (OPTIONAL)</label>
+      <input class="inp" type="text" placeholder="Enter your name" />
+
+      <label class="lbl">MOBILE NUMBER *</label>
+      <div class="phone">
+        <span class="cc">+91</span>
+        <input type="tel" placeholder="10-digit mobile number" />
+      </div>
+
+      <button type="button" class="btn-primary btn-block">Login with Mobile &rarr;</button>
+
+      <div class="or">OR</div>
+      <button type="button" class="btn-google"><span class="g-logo">G</span> Continue with Google</button>
+    </section>
+
+    <!-- Admin Panel: admin login -->
+    <section class="auth-card auth-admin screen" data-screen="Admin Panel" hidden>
+      <div class="adm-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8L15 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3 class="center">Admin login</h3>
+
+      <label class="lbl">Admin ID</label>
+      <input class="inp" type="text" />
+
+      <label class="lbl">Password</label>
+      <input class="inp" type="password" />
+
+      <button type="button" class="btn-admin">Sign in</button>
+      <button type="button" class="link-btn" data-close>Back to home</button>
+    </section>
+
+  </div>
+
   <script>
     (function () {
       var wrap = document.getElementById('locWrap');
@@ -339,10 +457,43 @@
         accWrap.classList.remove('dismissed');
       });
 
+      // ---- Role pages (opened from Account menu) ----
+      var overlay = document.getElementById('authOverlay');
+      var screens = overlay.querySelectorAll('.screen');
+
+      function openScreen(role) {
+        screens.forEach(function (s) {
+          s.hidden = s.getAttribute('data-screen') !== role;
+        });
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+      }
+      function closeScreen() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+
       accWrap.querySelectorAll('.am-item').forEach(function (item) {
         item.addEventListener('click', function () {
-          accName.textContent = item.getAttribute('data-role');
           dismissAcc();
+          openScreen(item.getAttribute('data-role'));
+        });
+      });
+
+      // Backdrop click or any [data-close] button closes the page
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay || (e.target.closest && e.target.closest('[data-close]'))) {
+          closeScreen();
+        }
+      });
+
+      // Segment tabs: only one active per group
+      overlay.querySelectorAll('.seg').forEach(function (group) {
+        group.querySelectorAll('[data-tab]').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            group.querySelectorAll('[data-tab]').forEach(function (t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+          });
         });
       });
 
