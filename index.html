@@ -896,7 +896,9 @@
         if (body) opts.body = JSON.stringify(body);
         return fetch(path, opts)
           .then(function (res) {
-            return res.json().catch(function () { return {}; }).then(function (data) {
+            return res.json().catch(function () {
+              return { error: 'Server ne jawab nahi diya (code ' + res.status + '). Thodi der baad dobara try karein.' };
+            }).then(function (data) {
               return { ok: res.ok, status: res.status, data: data };
             });
           })
