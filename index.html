@@ -1957,10 +1957,17 @@
       // Select this address: shop form mein save karke wapas jaata hai
       locCta.addEventListener('click', function () {
         if (!locSel) {
-          showNote('locNote', 'First select a place on the map or search for one.');
-          return;
+          // Map ya Google search na chale to typed text hi location banta hai
+          var typed = locSearch.value.trim();
+          if (!typed) {
+            showNote('locNote', 'Type your area, landmark or PIN in the search box, or pick a place on the map.');
+            return;
+          }
+          locSel = { name: typed, address: '', pin: '', city: '', district: '', state: '', lat: null, lng: null };
         }
-        shopMapBox.textContent = locSel.name + ' — ' + locSel.address + ' (' + locSel.lat.toFixed(5) + ', ' + locSel.lng.toFixed(5) + ')';
+        shopMapBox.textContent = locSel.lat == null
+          ? locSel.name
+          : locSel.name + ' — ' + locSel.address + ' (' + locSel.lat.toFixed(5) + ', ' + locSel.lng.toFixed(5) + ')';
         shopMapBox.classList.remove('empty');
         fillAddress();
         goNext('Address');
