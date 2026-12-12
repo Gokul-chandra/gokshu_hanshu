@@ -276,11 +276,7 @@
 
     <div class="dmain">
       <div class="dtop">
-        <div class="dtop-shop" id="topShop">Aapki Dukan</div>
-        <button type="button" class="dtop-loc" id="topLoc" aria-label="Change shop location">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
-          <span id="topLocText">Location select karein</span>
-        </button>
+        <div class="dtop-title" id="dtopTitle">Dashboard</div>
       </div>
       <div class="dbody">
         <section class="profile-panel" id="profilePanel" hidden>
@@ -307,6 +303,15 @@
           </div>
         </section>
       </div>
+    </div>
+
+    <!-- Shop name and location, bottom-right corner -->
+    <div class="dshop-card">
+      <div class="dtop-shop" id="topShop">Aapki Dukan</div>
+      <button type="button" class="dtop-loc" id="topLoc" aria-label="Change shop location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+        <span id="topLocText">Location select karein</span>
+      </button>
     </div>
 
     <!-- Logout confirmation -->
@@ -913,6 +918,7 @@
         });
         el.classList.add('active');
         el.setAttribute('aria-current', 'page');
+        document.getElementById('dtopTitle').textContent = el.textContent.trim();
       }
       function fillProfile() {
         function v(id) {
