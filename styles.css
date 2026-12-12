@@ -2510,3 +2510,40 @@ textarea {
 .pl-meta {
   color: #6b7790;
 }
+
+/* ---------- Saved delivery location (navbar panel) ---------- */
+.dp-saved {
+  display: none;
+}
+.loc-wrap.saved-view .dp-saved {
+  display: block;
+}
+.loc-wrap.saved-view .dp-body > *:not(.dp-saved) {
+  display: none;
+}
+.dp-saved-place {
+  margin: 6px 0 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafd;
+}
+.dp-saved-place strong {
+  display: block;
+  font-size: 15px;
+  color: #0b2a6f;
+}
+.dp-edit {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: #0b2a6f;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.dp-edit:hover {
+  background: #0a2360;
+}

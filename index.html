@@ -87,6 +87,13 @@
             </div>
 
             <div class="dp-body">
+              <!-- Saved view: confirm hone ke baad selected location ki details -->
+              <div class="dp-saved">
+                <div class="dp-selected-label">SELECTED DELIVERY ADDRESS</div>
+                <div class="dp-saved-place" id="dpSavedPlace"></div>
+                <button type="button" class="dp-edit" id="dpEdit">Edit location</button>
+              </div>
+
               <!-- Search area -->
               <label class="dp-search">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -915,6 +922,9 @@
       var locName = wrap.querySelector('.loc-name');
       var dpMap = wrap.querySelector('.dp-map');
       var dpSel = null;
+      var dpSaved = null;
+      var dpSavedPlace = document.getElementById('dpSavedPlace');
+      var dpEdit = document.getElementById('dpEdit');
 
       var dpPicker = createPicker({
         canvas: document.getElementById('dpMapCanvas'),
@@ -946,7 +956,15 @@
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         wrap.classList.remove('dismissed');
+        if (dpSaved) wrap.classList.add('saved-view');
         setOpen(!wrap.classList.contains('open'));
+      });
+      // Edit par map wala picker phir se khulta hai
+      dpEdit.addEventListener('click', function (e) {
+        e.stopPropagation();
+        wrap.classList.remove('saved-view');
+        wrap.classList.remove('dismissed');
+        setOpen(true);
       });
       wrap.addEventListener('mouseenter', function () { dpPicker.refresh(); });
       wrap.addEventListener('mouseleave', function () {
@@ -975,6 +993,9 @@
         var tagged = JSON.parse(JSON.stringify(dpSel));
         tagged.name = tag + ': ' + dpSel.name;
         renderPlace(selectedText, tagged);
+        renderPlace(dpSavedPlace, tagged);
+        dpSaved = tagged;
+        wrap.classList.add('saved-view');
         dismiss();
       });
 
