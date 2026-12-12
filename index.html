@@ -990,6 +990,38 @@
       </div>
     </section>
 
+    <!-- Customer home: opens after Save Address -->
+    <section class="screen home-screen" data-screen="Home" hidden>
+      <header class="hm-head">
+        <div class="hm-tags">
+          <span class="hm-badge">GOKSHU EXPRESS</span>
+          <span class="hm-live">Current Location</span>
+        </div>
+        <div class="hm-row">
+          <div class="hm-loc">
+            <button type="button" class="hm-title" data-next="Location"><span id="hmName">Selected location</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p id="hmSub">Pinned on map</p>
+          </div>
+          <button type="button" class="hm-icon" data-next="Location" aria-label="Change location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></button>
+          <button type="button" class="hm-icon" data-back aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="hm-searchrow">
+          <label class="hm-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="hmSearch" placeholder="Search styles, brands..." aria-label="Search styles, brands" />
+          </label>
+          <button type="button" class="hm-icon hm-pin" data-next="Location" aria-label="Change location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></button>
+        </div>
+      </header>
+      <div class="hm-body"></div>
+      <nav class="hm-tabs" id="hmTabs">
+        <button type="button" class="on" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Home</span></button>
+        <button type="button" data-tab="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></button>
+        <button type="button" data-tab="cart" data-next="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Cart</span></button>
+        <button type="button" data-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Profile</span></button>
+      </nav>
+    </section>
+
     <!-- Admin Panel: admin login -->
     <section class="auth-card auth-admin screen" data-screen="Admin Panel" hidden>
       <div class="adm-icon">
@@ -1934,6 +1966,22 @@
         goNext('Address');
       });
 
+      // Customer home: shows the saved location in the header
+      function fillHome() {
+        if (!locSel) return;
+        var city = locSel.city && locSel.city !== locSel.name ? ', ' + locSel.city : '';
+        document.getElementById('hmName').textContent = (locSel.name || 'Selected location') + city;
+        document.getElementById('hmSub').textContent = [
+          locSel.address, locSel.city, [locSel.state, locSel.pin].filter(Boolean).join(' '), 'India'
+        ].filter(Boolean).join(', ');
+      }
+      document.getElementById('hmTabs').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b || b.hasAttribute('data-next')) return;
+        this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        if (b.getAttribute('data-tab') === 'search') document.getElementById('hmSearch').focus();
+      });
+
       // Address page: location row, chips, labels and save
       function adVal(id) { return document.getElementById(id).value.trim(); }
       function fillAddress() {
@@ -1957,8 +2005,9 @@
         if (!adVal('adFlat')) { showNote('adNoteMsg', 'Please enter the flat or house details.'); return; }
         if (mob && !/^\d{10}$/.test(mob)) { showNote('adNoteMsg', 'Please enter a valid 10-digit mobile number.'); return; }
         showNote('adNoteMsg', '');
-        navStack.pop(); // drop the Location screen from history
-        goBack();       // return to the screen that opened Location
+        fillHome();
+        navStack = [];
+        showScreen('Home');
       });
 
       // Search box ke andar examples ek ek karke badalte hain
