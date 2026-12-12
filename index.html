@@ -245,12 +245,6 @@
         <div class="dlabel">STOCK</div>
         <nav class="dnav">
           <a class="ditem" href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Add item</span></a>
-        </nav>
-      </div>
-
-      <div class="dsec">
-        <div class="dlabel">YOUR ITEM</div>
-        <nav class="dnav">
           <a class="ditem" href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>Your Item</span></a>
         </nav>
       </div>
@@ -281,7 +275,13 @@
     </aside>
 
     <div class="dmain">
-      <div class="dtop"></div>
+      <div class="dtop">
+        <div class="dtop-shop" id="topShop">Aapki Dukan</div>
+        <button type="button" class="dtop-loc" id="topLoc" aria-label="Change shop location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+          <span id="topLocText">Location select karein</span>
+        </button>
+      </div>
       <div class="dbody">
         <section class="profile-panel" id="profilePanel" hidden>
           <div class="pp-head">
@@ -300,6 +300,24 @@
             <div class="pp-row"><span>Manual location</span><strong data-prof="manual"></strong></div>
           </div>
         </section>
+        <section class="profile-panel" id="pagePanel" hidden>
+          <div class="pp-head">
+            <h2 id="pageTitle"></h2>
+            <p>Is page ka content yahan aayega.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Logout confirmation -->
+    <div class="confirm-overlay" id="logoutConfirm" hidden>
+      <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <h3 id="confirmTitle">Logout karna chahte hain?</h3>
+        <p>Kya aap sure hain ki aap Gokshu dashboard se logout karna chahte hain?</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-outline" id="logoutNo">No</button>
+          <button type="button" class="btn-primary btn-done" id="logoutYes">Yes</button>
+        </div>
       </div>
     </div>
   </div>
@@ -883,6 +901,7 @@
         setAccOpen(false);
         topNav.hidden = true;
         dashboard.hidden = false;
+        refreshTopBar();
         window.scrollTo(0, 0);
       });
       // My Profile shows the details entered at account creation
@@ -915,19 +934,57 @@
           el.textContent = values[el.getAttribute('data-prof')];
         });
       }
+      var pagePanel = document.getElementById('pagePanel');
+      var pageTitle = document.getElementById('pageTitle');
+      var topShop = document.getElementById('topShop');
+      var topLocText = document.getElementById('topLocText');
+
+      function refreshTopBar() {
+        var name = document.getElementById('shopName').value.trim();
+        topShop.textContent = name || 'Aapki Dukan';
+        var hasLoc = !shopMapBox.classList.contains('empty');
+        topLocText.textContent = hasLoc ? shopMapBox.textContent : 'Location select karein';
+      }
+      // Tapping the location line opens the same location page as the shop form
+      document.getElementById('topLoc').addEventListener('click', function () {
+        openScreen('Location');
+      });
+
       document.getElementById('dashProfile').addEventListener('click', function (e) {
         e.preventDefault();
         fillProfile();
+        pagePanel.hidden = true;
         profilePanel.hidden = false;
         setActiveItem(this);
       });
       document.getElementById('dashHome').addEventListener('click', function (e) {
         e.preventDefault();
         profilePanel.hidden = true;
+        pagePanel.hidden = true;
         setActiveItem(this);
       });
+      // Other sidebar items show their own name in the main area
+      document.querySelectorAll('#dashboard .dnav .ditem').forEach(function (item) {
+        if (item.id === 'dashProfile' || item.id === 'dashHome') return;
+        item.addEventListener('click', function (e) {
+          e.preventDefault();
+          profilePanel.hidden = true;
+          pageTitle.textContent = item.textContent.trim();
+          pagePanel.hidden = false;
+          setActiveItem(item);
+        });
+      });
 
+      // Logout asks for confirmation first
+      var logoutConfirm = document.getElementById('logoutConfirm');
       document.getElementById('dashLogout').addEventListener('click', function () {
+        logoutConfirm.hidden = false;
+      });
+      document.getElementById('logoutNo').addEventListener('click', function () {
+        logoutConfirm.hidden = true;
+      });
+      document.getElementById('logoutYes').addEventListener('click', function () {
+        logoutConfirm.hidden = true;
         dashboard.hidden = true;
         topNav.hidden = false;
         window.scrollTo(0, 0);
@@ -1016,6 +1073,7 @@
         var text = locSearch.value.trim() || gpsText || 'Map par chuni hui jagah';
         shopMapBox.textContent = text;
         shopMapBox.classList.remove('empty');
+        refreshTopBar();
       });
     })();
   </script>
