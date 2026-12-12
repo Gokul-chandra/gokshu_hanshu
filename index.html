@@ -1959,11 +1959,7 @@
         if (!locSel) {
           // Map ya Google search na chale to typed text hi location banta hai
           var typed = locSearch.value.trim();
-          if (!typed) {
-            showNote('locNote', 'Type your area, landmark or PIN in the search box, or pick a place on the map.');
-            return;
-          }
-          locSel = { name: typed, address: '', pin: '', city: '', district: '', state: '', lat: null, lng: null };
+          locSel = { name: typed || 'Your delivery location', address: '', pin: '', city: '', district: '', state: '', lat: null, lng: null };
         }
         shopMapBox.textContent = locSel.lat == null
           ? locSel.name
