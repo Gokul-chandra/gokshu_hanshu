@@ -896,6 +896,100 @@
       </div>
     </section>
 
+    <!-- Address: enter flat, landmark and receiver details after choosing a location -->
+    <section class="screen addr-screen" data-screen="Address" hidden>
+      <header class="ad-top">
+        <button type="button" class="loc-back" data-back aria-label="Back">&larr;</button>
+        <div>
+          <h3>Enter Address</h3>
+          <p>Clothes &amp; apparel doorstep delivery details</p>
+        </div>
+      </header>
+      <div class="ad-body">
+        <div class="ad-place">
+          <span class="ad-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span>
+          <div class="ad-place-text">
+            <strong id="adPlaceName">Selected location</strong>
+            <span id="adPlaceAddr">Pinned on map</span>
+          </div>
+          <button type="button" class="ad-change" data-back>Change</button>
+        </div>
+
+        <label class="ad-field">
+          <span>Flat / House</span>
+          <input type="text" id="adFlat" placeholder="e.g. Flat 4B, 2nd Floor or House 12" />
+        </label>
+        <div class="ad-row">
+          <label class="ad-field">
+            <span>Nearby Landmark (Optional)</span>
+            <input type="text" id="adLandmark" placeholder="e.g. near City Mall" />
+          </label>
+          <label class="ad-field">
+            <span>PIN Code</span>
+            <input type="text" id="adPin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" />
+          </label>
+        </div>
+        <div class="ad-row">
+          <label class="ad-field">
+            <span>Receiver Name</span>
+            <input type="text" id="adReceiver" placeholder="Full name" />
+          </label>
+          <label class="ad-field">
+            <span>Contact Mobile</span>
+            <div class="ad-phone">
+              <em>+91</em>
+              <input type="tel" id="adMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" />
+            </div>
+          </label>
+        </div>
+
+        <div class="ad-sec-head">
+          <h4>Drop-off Options for Clothes</h4>
+          <span class="ad-badge">Sealed Apparel</span>
+        </div>
+        <label class="ad-opt">
+          <input type="radio" name="adDrop" value="hand" checked />
+          <span><strong>Hand it to me</strong><small>Open-box garment &amp; size seal check at doorstep</small></span>
+        </label>
+        <label class="ad-opt">
+          <input type="radio" name="adDrop" value="security" />
+          <span><strong>Leave with Security / Reception</strong><small>Drop sealed clothing parcel safely at gate or desk</small></span>
+        </label>
+        <label class="ad-opt">
+          <input type="radio" name="adDrop" value="door" />
+          <span><strong>Leave at my door</strong><small>Contactless delivery in weather-safe apparel bag</small></span>
+        </label>
+
+        <h4 class="ad-sub">Garment Delivery Preferences</h4>
+        <div class="ad-chips" id="adPrefs">
+          <button type="button" class="on">Open-Box Fit Check</button>
+          <button type="button">Call Before Arrival</button>
+          <button type="button">No Price Tag (Gift)</button>
+          <button type="button">Eco Garment Bag</button>
+        </div>
+
+        <label class="ad-field">
+          <span>Instructions for Delivery Partner</span>
+          <textarea id="adInstr" rows="3" placeholder="e.g. Call on arrival at the blue boutique at the junction."></textarea>
+        </label>
+
+        <div class="ad-sec-head"><h4>Add Label</h4></div>
+        <div class="ad-field">
+          <input type="text" id="adLabel" value="Home" aria-label="Address label" />
+        </div>
+        <div class="ad-chips" id="adLabels">
+          <button type="button" class="on" data-label="Home">Home</button>
+          <button type="button" data-label="Work">Work</button>
+          <button type="button" data-label="Hostel">Hostel</button>
+          <button type="button" data-label="Boutique">Boutique</button>
+        </div>
+        <p class="map-note" id="adNoteMsg" hidden></p>
+      </div>
+      <div class="ad-foot">
+        <button type="button" class="ad-save" id="adSave">Save Address</button>
+      </div>
+    </section>
+
     <!-- Admin Panel: admin login -->
     <section class="auth-card auth-admin screen" data-screen="Admin Panel" hidden>
       <div class="adm-icon">
@@ -1836,7 +1930,35 @@
         }
         shopMapBox.textContent = locSel.name + ' — ' + locSel.address + ' (' + locSel.lat.toFixed(5) + ', ' + locSel.lng.toFixed(5) + ')';
         shopMapBox.classList.remove('empty');
-        goBack();
+        fillAddress();
+        goNext('Address');
+      });
+
+      // Address page: location row, chips, labels and save
+      function adVal(id) { return document.getElementById(id).value.trim(); }
+      function fillAddress() {
+        document.getElementById('adPlaceName').textContent = locSel.name || 'Selected location';
+        document.getElementById('adPlaceAddr').textContent =
+          [locSel.address, locSel.city, locSel.state].filter(Boolean).join(', ') || 'Pinned on map';
+        if (locSel.pin) document.getElementById('adPin').value = locSel.pin;
+      }
+      document.getElementById('adPrefs').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (b) b.classList.toggle('on');
+      });
+      document.getElementById('adLabels').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        document.querySelectorAll('#adLabels button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        document.getElementById('adLabel').value = b.getAttribute('data-label');
+      });
+      document.getElementById('adSave').addEventListener('click', function () {
+        var mob = adVal('adMobile');
+        if (!adVal('adFlat')) { showNote('adNoteMsg', 'Please enter the flat or house details.'); return; }
+        if (mob && !/^\d{10}$/.test(mob)) { showNote('adNoteMsg', 'Please enter a valid 10-digit mobile number.'); return; }
+        showNote('adNoteMsg', '');
+        navStack.pop(); // drop the Location screen from history
+        goBack();       // return to the screen that opened Location
       });
 
       // Search box ke andar examples ek ek karke badalte hain
