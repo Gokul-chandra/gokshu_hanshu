@@ -164,21 +164,52 @@
 
       <span class="divider divider-hide-md" aria-hidden="true"></span>
 
-      <!-- Account -->
-      <button type="button" class="account">
-        <svg class="user" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="4.5" fill="#0b2a6f"/>
-          <path d="M3.5 22c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5z" fill="#0b2a6f"/>
-        </svg>
-        <span class="account-text">
-          <span class="account-signin">Sign In</span>
-          <span class="account-value">Account
-            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+      <!-- Account (button + hover/click menu) -->
+      <div class="acc-wrap" id="accWrap">
+        <button type="button" class="account" aria-haspopup="menu" aria-expanded="false" aria-controls="accountMenu">
+          <svg class="user" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4.5" fill="#0b2a6f"/>
+            <path d="M3.5 22c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5z" fill="#0b2a6f"/>
+          </svg>
+          <span class="account-text">
+            <span class="account-signin">Sign In</span>
+            <span class="account-value"><span class="acc-name">Account</span>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </span>
-        </span>
-      </button>
+        </button>
+
+        <div class="account-menu" id="accountMenu" role="menu">
+          <div class="am-card">
+            <button type="button" class="am-item" role="menuitem" data-role="Admin Panel">
+              <span class="am-icon am-icon-admin" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8L15 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="am-text"><strong>Admin Panel</strong><small>Dashboard &amp; site settings</small></span>
+            </button>
+            <button type="button" class="am-item" role="menuitem" data-role="Seller">
+              <span class="am-icon am-icon-seller" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 9a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="am-text"><strong>Become a Seller</strong><small>Apna store shuru karein</small></span>
+            </button>
+            <button type="button" class="am-item" role="menuitem" data-role="Delivery Partner">
+              <span class="am-icon am-icon-delivery" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+              <span class="am-text"><strong>Delivery Partner</strong><small>Delivery karke kamaiye</small></span>
+            </button>
+            <button type="button" class="am-item" role="menuitem" data-role="Customer">
+              <span class="am-icon am-icon-customer" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="am-text"><strong>Customer</strong><small>Shopping karein</small></span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -271,6 +302,43 @@
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') setOpen(false);
+      });
+
+      // ---- Account menu ----
+      var accWrap = document.getElementById('accWrap');
+      var accBtn = accWrap.querySelector('.account');
+      var accName = accWrap.querySelector('.acc-name');
+
+      function setAccOpen(open) {
+        accWrap.classList.toggle('open', open);
+        accBtn.setAttribute('aria-expanded', String(open));
+      }
+      function dismissAcc() {
+        setAccOpen(false);
+        accWrap.classList.add('dismissed');
+      }
+
+      accBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        accWrap.classList.remove('dismissed');
+        setAccOpen(!accWrap.classList.contains('open'));
+      });
+      accWrap.addEventListener('mouseleave', function () {
+        accWrap.classList.remove('dismissed');
+      });
+
+      accWrap.querySelectorAll('.am-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          accName.textContent = item.getAttribute('data-role');
+          dismissAcc();
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!accWrap.contains(e.target)) setAccOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setAccOpen(false);
       });
 
       // Map chips: visual toggle only

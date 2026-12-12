@@ -575,6 +575,104 @@ body {
   height: 18px;
 }
 
+/* ---------- Account menu ---------- */
+.acc-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.account-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(280px, calc(100vw - 32px));
+  padding-top: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 200;
+}
+
+.acc-wrap.open .account-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .acc-wrap:not(.dismissed):hover .account-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+.am-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(11, 42, 111, 0.22);
+  overflow: hidden;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.am-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: #1c2b4a;
+}
+.am-item:hover,
+.am-item:focus-visible {
+  background: #f1f4fb;
+  outline: none;
+}
+
+.am-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.am-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.am-icon-admin    { background: #e8efff; color: var(--navy); }
+.am-icon-seller   { background: #fdf3c4; color: #8a6a00; }
+.am-icon-delivery { background: #e3f6ec; color: #1f7a4a; }
+.am-icon-customer { background: #f0e9fb; color: #5b3aa6; }
+
+.am-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.am-text strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.am-text small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
 /* ---------- Content placeholder ---------- */
 .content {
   padding: 24px;
