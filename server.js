@@ -113,6 +113,15 @@ app.use('/api', function (req, res, next) {
   next();
 });
 
+// Frontend ko map key aur routing settings server ki env variables se milti hain (repo mein kuch nahi)
+app.get('/api/config', function (req, res) {
+  res.json({
+    mapsKey: process.env.GOOGLE_MAPS_API_KEY || '',
+    routingProvider: process.env.ROUTING_PROVIDER || 'OSRM',
+    osrmBaseUrl: process.env.OSRM_BASE_URL || 'https://router.project-osrm.org'
+  });
+});
+
 app.get('/api/health', wrap(async function (req, res) {
   await ensureSchema();
   res.json({ ok: true });

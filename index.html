@@ -93,8 +93,9 @@
                   <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
                   <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-                <input type="text" id="dpSearch" placeholder="Search area, street, landmark, or PIN... (Enter dabayein)" aria-label="Search area, street, landmark, or PIN" />
+                <input type="text" id="dpSearch" placeholder="Search area, street, landmark, or PIN..." aria-label="Search area, street, landmark, or PIN" autocomplete="off" />
               </label>
+              <ul class="sugg" id="dpSugg" hidden></ul>
 
               <!-- Current location -->
               <button type="button" class="dp-current" id="dpCurrent">
@@ -117,14 +118,15 @@
                 </svg>
               </button>
 
-              <!-- Map placeholder (Google Maps yahan load hoga) -->
+              <!-- Google Map: center pin hi selected location hai -->
               <div class="dp-map">
+                <div class="gmap" id="dpMapCanvas"></div>
                 <div class="dp-map-toolbar">
-                  <button type="button" class="chip active">Road</button>
-                  <button type="button" class="chip">Satellite</button>
-                  <button type="button" class="chip">Terrain</button>
-                  <button type="button" class="chip chip-icon" aria-label="3D">3D</button>
-                  <button type="button" class="chip chip-icon" aria-label="Traffic">Traffic</button>
+                  <button type="button" class="chip active" data-maptype="roadmap">Road</button>
+                  <button type="button" class="chip" data-maptype="satellite">Satellite</button>
+                  <button type="button" class="chip" data-maptype="terrain">Terrain</button>
+                  <button type="button" class="chip chip-icon" aria-label="3D" data-tool="tilt">3D</button>
+                  <button type="button" class="chip chip-icon" aria-label="Traffic" data-tool="traffic">Traffic</button>
                 </div>
                 <div class="dp-map-pin" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
@@ -146,7 +148,8 @@
                   </svg>
                   SELECTED DELIVERY AREA
                 </div>
-                <p id="dpSelectedText">Tap &ldquo;Use Current Device Location&rdquo;, search your area above, or click the map.</p>
+                <p id="dpSelectedText">Tap &ldquo;Use Current Device Location&rdquo;, search your area above, or move the map.</p>
+                <p class="map-note" id="dpNote" hidden></p>
                 <label class="dp-tag">
                   <span>Address Tag (e.g. Home, Office)</span>
                   <input type="text" id="dpTag" value="Home" />
@@ -561,6 +564,7 @@
           <input type="text" id="locSearch" placeholder="Search area, street, colony, or PIN" aria-label="Search area, street, colony, or PIN" />
         </label>
       </div>
+      <ul class="sugg sugg-page" id="locSugg" hidden></ul>
 
       <div class="loc-sub">
         <span class="loc-brand">
@@ -571,21 +575,7 @@
       </div>
 
       <div class="loc-map">
-        <svg class="map-art" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="400" height="520" fill="#d6e8cc"/>
-          <path d="M-20 300 C 90 280, 150 330, 230 310 S 360 270, 420 300 L420 340 C 340 330, 280 370, 200 360 S 60 380, -20 350 Z" fill="#b9dcf0"/>
-          <path d="M-20 90 C 80 110, 140 60, 220 80 S 340 120, 420 90" fill="none" stroke="#ffffff" stroke-width="12"/>
-          <path d="M160 -10 L 170 530" fill="none" stroke="#ffffff" stroke-width="9"/>
-          <path d="M-20 430 C 100 410, 200 460, 420 420" fill="none" stroke="#f7dd86" stroke-width="13"/>
-          <path d="M280 -10 C 260 120, 310 260, 290 420 S 300 520, 300 530" fill="none" stroke="#ffffff" stroke-width="8"/>
-          <path d="M-20 200 L 420 240" fill="none" stroke="#ffffff" stroke-width="7"/>
-          <g fill="#5b6b86" font-size="13" font-family="Inter, sans-serif">
-            <text x="40" y="70">Haripura</text>
-            <text x="250" y="160">Halduchaur</text>
-            <text x="60" y="260">Gularbhoj</text>
-            <text x="250" y="390">Dibdiba</text>
-          </g>
-        </svg>
+        <div class="gmap" id="locMapCanvas" style="position:absolute;inset:0"></div>
 
         <div class="loc-hint">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
@@ -610,8 +600,10 @@
       <div class="loc-sheet">
         <div class="loc-handle"></div>
         <h4>Pin Your Delivery Location</h4>
-        <p>Tap "Use Current GPS", search your street above, or tap on the map to set your doorstep for delivery.</p>
-        <button type="button" class="loc-cta" id="locCta" data-back>
+        <p>Tap "Use Current GPS", search your street above, or move the map to set your doorstep for delivery.</p>
+        <div class="loc-picked" id="locPicked">Map ko hilakar pin ko sahi jagah par rakhein</div>
+        <p class="map-note" id="locNote" hidden></p>
+        <button type="button" class="loc-cta" id="locCta">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
           Select this address
         </button>
@@ -639,6 +631,223 @@
 
   <script>
     (function () {
+      /* ---------- Google Maps: shared helpers ---------- */
+      var MAP_START = { lat: 28.9845, lng: 79.405 }; // Rudrapur (default)
+      var mapsLoaded = false;
+      var mapsQueue = [];
+
+      function showNote(id, msg) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = msg || '';
+        el.hidden = !msg;
+      }
+      function mapsNote(msg) {
+        showNote('dpNote', msg);
+        showNote('locNote', msg);
+      }
+      function whenMapsReady(fn) {
+        if (mapsLoaded) fn();
+        else mapsQueue.push(fn);
+      }
+      // Server se key lekar Google Maps script load karta hai
+      function loadGoogleMaps() {
+        fetch('/api/config')
+          .then(function (r) { return r.json(); })
+          .then(function (cfg) {
+            if (!cfg.mapsKey) {
+              mapsNote('Google Maps key set nahi hai. Server ke environment mein GOOGLE_MAPS_API_KEY daalein.');
+              return;
+            }
+            window.gkMapsReady = function () {
+              mapsLoaded = true;
+              mapsQueue.forEach(function (fn) { fn(); });
+              mapsQueue = [];
+            };
+            window.gm_authFailure = function () {
+              mapsNote('Google Maps key kaam nahi kar rahi. Key ki restrictions aur billing check karein.');
+            };
+            var s = document.createElement('script');
+            s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(cfg.mapsKey) +
+              '&libraries=places&callback=gkMapsReady';
+            s.async = true;
+            s.onerror = function () { mapsNote('Google Maps load nahi ho paya. Internet check karein.'); };
+            document.head.appendChild(s);
+          })
+          .catch(function () {
+            mapsNote('Server se map ki settings nahi mili. Thodi der baad try karein.');
+          });
+      }
+
+      // Search box ke neeche Google Places ke suggestions
+      function attachSearch(input, list, api) {
+        var timer = null;
+        var seq = 0;
+        function hide() {
+          list.hidden = true;
+          list.innerHTML = '';
+        }
+        input.addEventListener('input', function () {
+          clearTimeout(timer);
+          var text = input.value.trim();
+          if (text.length < 2) { hide(); return; }
+          timer = setTimeout(function () {
+            var mine = ++seq;
+            if (!mapsLoaded) return;
+            google.maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+              input: text,
+              includedRegionCodes: ['in']
+            }).then(function (res) {
+              if (mine !== seq) return;
+              var preds = res.suggestions
+                .filter(function (s) { return s.placePrediction; })
+                .map(function (s) { return s.placePrediction; })
+                .slice(0, 6);
+              list.innerHTML = '';
+              preds.forEach(function (p) {
+                var label = String((p.text && (p.text.text || p.text)) || '');
+                var li = document.createElement('li');
+                li.className = 'sugg-item';
+                li.textContent = label;
+                // mousedown par focus na jaye, taaki click pakka ho
+                li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+                li.addEventListener('click', function () {
+                  input.value = label;
+                  hide();
+                  api.goToPrediction(p);
+                });
+                list.appendChild(li);
+              });
+              list.hidden = preds.length === 0;
+            }).catch(function () {
+              hide();
+              api.note('Suggestions nahi aaye. Key par Places API (New) enabled hai ya nahi check karein.');
+            });
+          }, 250);
+        });
+        input.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter') return;
+          e.preventDefault();
+          hide();
+          if (input.value.trim()) api.searchText(input.value.trim());
+        });
+        input.addEventListener('blur', function () { setTimeout(hide, 150); });
+      }
+
+      // Ek map picker: center ka pin hi selected location hai, naam Google se aata hai
+      function createPicker(o) {
+        var api = { map: null, pending: false, selection: null };
+        var geocoder = null;
+        var idleTimer = null;
+
+        function cleanAddress(text) {
+          return text.replace(/, India$/, '');
+        }
+        function reverseGeocode() {
+          var c = api.map.getCenter();
+          geocoder.geocode({ location: c }, function (results, status) {
+            var name = status === 'OK' && results[0] ? cleanAddress(results[0].formatted_address) : '';
+            api.selection = { name: name || 'Map par chuni hui jagah', lat: c.lat(), lng: c.lng() };
+            o.onChange(api.selection);
+          });
+        }
+        function moveTo(viewport, location) {
+          if (viewport) {
+            api.map.fitBounds(viewport);
+          } else if (location) {
+            api.map.setCenter(location);
+            api.map.setZoom(17);
+          }
+        }
+        api.searchText = function (text) {
+          if (!geocoder) return;
+          geocoder.geocode({ address: text, componentRestrictions: { country: 'IN' } }, function (results, status) {
+            if (status !== 'OK' || !results[0]) {
+              o.onNote('Ye jagah nahi mili. Dusra naam ya PIN try karein.');
+              return;
+            }
+            o.onNote('');
+            var g = results[0].geometry;
+            moveTo(g.viewport, g.location);
+          });
+        };
+        api.goToPrediction = function (p) {
+          var place = p.toPlace();
+          place.fetchFields({ fields: ['location', 'viewport', 'displayName', 'formattedAddress'] })
+            .then(function () {
+              o.onNote('');
+              moveTo(place.viewport, place.location);
+            })
+            .catch(function () { o.onNote('Is jagah ki location nahi mili. Dusra suggestion chunein.'); });
+        };
+        api.note = o.onNote;
+
+        function build() {
+          if (api.map) return;
+          api.map = new google.maps.Map(o.canvas, {
+            center: MAP_START,
+            zoom: 15,
+            disableDefaultUI: true,
+            gestureHandling: 'greedy',
+            clickableIcons: false
+          });
+          geocoder = new google.maps.Geocoder();
+          api.map.addListener('idle', function () {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(reverseGeocode, 350);
+          });
+          attachSearch(o.search, o.list, api);
+
+          o.typeButtons.forEach(function (b) {
+            b.addEventListener('click', function () {
+              api.map.setMapTypeId(b.getAttribute('data-maptype'));
+            });
+          });
+          if (o.traffic) {
+            var trafficLayer = new google.maps.TrafficLayer();
+            o.traffic.addEventListener('click', function () {
+              o.traffic.classList.toggle('active');
+              trafficLayer.setMap(o.traffic.classList.contains('active') ? api.map : null);
+            });
+          }
+          if (o.tilt) {
+            o.tilt.addEventListener('click', function () {
+              o.tilt.classList.toggle('active');
+              api.map.setTilt(o.tilt.classList.contains('active') ? 45 : 0);
+            });
+          }
+          o.zoomIn.addEventListener('click', function () { api.map.setZoom(api.map.getZoom() + 1); });
+          o.zoomOut.addEventListener('click', function () { api.map.setZoom(api.map.getZoom() - 1); });
+        }
+
+        api.refresh = function () {
+          if (api.map) {
+            google.maps.event.trigger(api.map, 'resize');
+            return;
+          }
+          if (api.pending) return;
+          api.pending = true;
+          whenMapsReady(function () {
+            api.pending = false;
+            build();
+          });
+        };
+
+        api.gps = function () {
+          if (!api.map) { api.refresh(); o.onNote('Map abhi load ho raha hai, thodi der baad try karein.'); return; }
+          if (!navigator.geolocation) { o.onNote('Is browser mein GPS support nahi hai.'); return; }
+          o.onNote('Aapki location dhoondh rahe hain...');
+          navigator.geolocation.getCurrentPosition(function (p) {
+            o.onNote('');
+            api.map.setCenter({ lat: p.coords.latitude, lng: p.coords.longitude });
+            api.map.setZoom(17);
+          }, function () {
+            o.onNote('Location access nahi mili. Area search karke chunein.');
+          }, { enableHighAccuracy: true, timeout: 10000 });
+        };
+        return api;
+      }
+
       /* ---------- Delivery location dropdown (navbar) ---------- */
       var wrap = document.getElementById('locWrap');
       var btn = wrap.querySelector('.location');
@@ -649,64 +858,67 @@
       var selectedText = document.getElementById('dpSelectedText');
       var tagInput = document.getElementById('dpTag');
       var locName = wrap.querySelector('.loc-name');
-      var selectedPlace = null;
+      var dpMap = wrap.querySelector('.dp-map');
+      var dpSel = null;
+
+      var dpPicker = createPicker({
+        canvas: document.getElementById('dpMapCanvas'),
+        search: searchInput,
+        list: document.getElementById('dpSugg'),
+        typeButtons: Array.prototype.slice.call(wrap.querySelectorAll('.dp-map-toolbar [data-maptype]')),
+        traffic: wrap.querySelector('.dp-map-toolbar [data-tool="traffic"]'),
+        tilt: wrap.querySelector('.dp-map-toolbar [data-tool="tilt"]'),
+        zoomIn: dpMap.querySelector('.dp-map-zoom button:first-child'),
+        zoomOut: dpMap.querySelector('.dp-map-zoom button:last-child'),
+        onChange: function (sel) {
+          dpSel = sel;
+          showNote('dpNote', '');
+          selectedText.textContent = sel.name;
+        },
+        onNote: function (msg) { showNote('dpNote', msg); }
+      });
 
       function setOpen(open) {
         wrap.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', String(open));
+        if (open) dpPicker.refresh();
       }
       function dismiss() {
         setOpen(false);
+        wrap.classList.remove('search-focus');
         wrap.classList.add('dismissed');
       }
-      function showSelected(text) {
-        selectedPlace = text;
-        selectedText.textContent = text;
-      }
-
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         wrap.classList.remove('dismissed');
         setOpen(!wrap.classList.contains('open'));
       });
+      wrap.addEventListener('mouseenter', function () { dpPicker.refresh(); });
       wrap.addEventListener('mouseleave', function () {
         wrap.classList.remove('dismissed');
       });
       closeBtn.addEventListener('click', dismiss);
-      searchInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && searchInput.value.trim()) {
-          e.preventDefault();
-          showSelected(searchInput.value.trim());
-        }
-      });
-      currentBtn.addEventListener('click', function () {
-        if (!navigator.geolocation) {
-          showSelected('Is browser mein location support nahi hai. Area search karein.');
-          return;
-        }
-        selectedText.textContent = 'Location dhoondh rahe hain...';
-        navigator.geolocation.getCurrentPosition(
-          function (pos) {
-            showSelected('Current location (' + pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4) + ')');
-          },
-          function () {
-            showSelected('Location access nahi mili. Area search karke chunein.');
-          }
-        );
-      });
-      confirmBtn.addEventListener('click', function () {
-        if (selectedPlace) {
-          var tag = tagInput.value.trim() || 'Home';
-          locName.textContent = selectedPlace;
-          selectedText.textContent = tag + ': ' + selectedPlace;
-        }
-        dismiss();
-      });
+      // Search par focus ho to panel khula rahe, suggestions dikhte rahen
+      searchInput.addEventListener('focus', function () { wrap.classList.add('search-focus'); });
+
       wrap.querySelectorAll('.dp-map-toolbar .chip:not(.chip-icon)').forEach(function (chip) {
         chip.addEventListener('click', function () {
           wrap.querySelectorAll('.dp-map-toolbar .chip:not(.chip-icon)').forEach(function (c) { c.classList.remove('active'); });
           chip.classList.add('active');
         });
+      });
+
+      currentBtn.addEventListener('click', function () { dpPicker.gps(); });
+
+      confirmBtn.addEventListener('click', function () {
+        if (!dpSel) {
+          showNote('dpNote', 'Pehle map par jagah chunein ya search karein.');
+          return;
+        }
+        var tag = tagInput.value.trim() || 'Home';
+        locName.textContent = dpSel.name;
+        selectedText.textContent = tag + ': ' + dpSel.name;
+        dismiss();
       });
 
       /* ---------- Account menu ---------- */
@@ -731,7 +943,10 @@
       });
 
       document.addEventListener('click', function (e) {
-        if (!wrap.contains(e.target)) setOpen(false);
+        if (!wrap.contains(e.target)) {
+          setOpen(false);
+          wrap.classList.remove('search-focus');
+        }
         if (!accWrap.contains(e.target)) setAccOpen(false);
       });
 
@@ -746,6 +961,7 @@
           s.hidden = s.getAttribute('data-screen') !== role;
         });
         currentRole = role;
+        if (role === 'Location' && locPicker) locPicker.refresh();
       }
       function openScreen(role) {
         navStack = [];
@@ -1131,33 +1347,42 @@
         });
       }
 
-      /* ---------- Location picker (phone page) ---------- */
+      /* ---------- Location page (phone): map + search ---------- */
       var locSearch = document.getElementById('locSearch');
       var locGps = document.getElementById('locGps');
       var locCta = document.getElementById('locCta');
+      var locPicked = document.getElementById('locPicked');
       var shopMapBox = document.getElementById('shopMapBox');
-      var gpsText = '';
+      var locSel = null;
 
-      locGps.addEventListener('click', function () {
-        if (!navigator.geolocation) {
-          gpsText = 'GPS available nahi hai';
+      var locPicker = createPicker({
+        canvas: document.getElementById('locMapCanvas'),
+        search: locSearch,
+        list: document.getElementById('locSugg'),
+        typeButtons: [],
+        zoomIn: document.querySelector('.loc-zoom button:first-child'),
+        zoomOut: document.querySelector('.loc-zoom button:last-child'),
+        onChange: function (sel) {
+          locSel = sel;
+          locPicked.textContent = sel.name;
+          showNote('locNote', '');
+        },
+        onNote: function (msg) { showNote('locNote', msg); }
+      });
+      locGps.addEventListener('click', function () { locPicker.gps(); });
+
+      // Select this address: shop form mein save karke wapas jaata hai
+      locCta.addEventListener('click', function () {
+        if (!locSel) {
+          showNote('locNote', 'Pehle map par jagah chunein ya search karein.');
           return;
         }
-        navigator.geolocation.getCurrentPosition(
-          function (p) {
-            gpsText = 'GPS: ' + p.coords.latitude.toFixed(5) + ', ' + p.coords.longitude.toFixed(5);
-          },
-          function () {
-            gpsText = 'GPS permission nahi mili';
-          }
-        );
-      });
-      // Select saves the chosen place into the shop form, then goes back
-      locCta.addEventListener('click', function () {
-        var text = locSearch.value.trim() || gpsText || 'Map par chuni hui jagah';
-        shopMapBox.textContent = text;
+        shopMapBox.textContent = locSel.name + ' (' + locSel.lat.toFixed(5) + ', ' + locSel.lng.toFixed(5) + ')';
         shopMapBox.classList.remove('empty');
+        goBack();
       });
+
+      loadGoogleMaps();
     })();
   </script>
 
