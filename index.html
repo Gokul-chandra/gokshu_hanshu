@@ -239,17 +239,18 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         </div>
         <div class="ac-head-text">
-          <h3>Create Seller Account</h3>
-          <p>Register with Email &amp; Password</p>
+          <h3 id="sellerTitle">Create Seller Account</h3>
+          <p id="sellerSub">Register with Email &amp; Password</p>
         </div>
         <button type="button" class="back-btn" data-back aria-label="Back">&larr;</button>
       </div>
 
       <div class="seg">
-        <button type="button" data-tab>Login</button>
-        <button type="button" data-tab class="active">Create Account</button>
+        <button type="button" data-tab id="sellerTabLogin">Login</button>
+        <button type="button" data-tab id="sellerTabCreate" class="active">Create Account</button>
       </div>
 
+      <div class="seller-view" id="sellerCreateView">
       <div class="steps">
         <span class="step active"><span class="check">&#10003;</span> EMAIL &amp; PASSWORD</span>
         <span class="step-line"></span>
@@ -275,6 +276,19 @@
 
       <div class="or">OR</div>
       <button type="button" class="btn-google"><span class="g-logo">G</span> Continue with Google</button>
+      </div>
+      <div class="seller-view" id="sellerLoginView" hidden>
+        <div class="sl-banner">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Application details saved. Please log in to open your Seller Dashboard.</span>
+        </div>
+        <input class="inp" type="email" id="sellerLoginEmail" placeholder="Email ID" />
+        <div class="inp-wrap">
+          <input class="inp" type="password" id="sellerLoginPass" placeholder="Password *" />
+          <span class="eye" aria-hidden="true">&#128065;</span>
+        </div>
+        <button type="button" class="btn-primary btn-block btn-lg" id="sellerLoginBtn" disabled>Login with Email &amp; Password</button>
+      </div>
     </section>
 
     <!-- Delivery Partner: welcome screen -->
@@ -323,7 +337,7 @@
         <input type="tel" id="mobileInput" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" />
       </div>
 
-      <button type="button" class="btn-primary btn-block" id="loginMobileBtn" data-next="Location" hidden>Login with Mobile &rarr;</button>
+      <button type="button" class="btn-primary btn-block" id="loginMobileBtn" data-next="Location" disabled>Login with Mobile &rarr;</button>
 
       <div class="or">OR</div>
       <button type="button" class="btn-google"><span class="g-logo">G</span> Continue with Google</button>
@@ -448,7 +462,7 @@
       <div class="sum-actions">
         <button type="button" class="btn-outline" data-back>Edit Business Details</button>
         <button type="button" class="btn-outline" data-next="Customer">Login / Switch Seller</button>
-        <button type="button" class="btn-primary btn-done" data-close>Done</button>
+        <button type="button" class="btn-primary btn-done" id="sellerDone" data-next="Seller">Done</button>
       </div>
     </section>
 
@@ -717,7 +731,7 @@
       var loginMobileBtn = document.getElementById('loginMobileBtn');
       mobileInput.addEventListener('input', function () {
         mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
-        loginMobileBtn.hidden = mobileInput.value.length !== 10;
+        loginMobileBtn.disabled = mobileInput.value.length !== 10;
       });
 
       /* ---------- Seller account ---------- */
@@ -736,6 +750,39 @@
         shopEmail.value = sellerEmail.value.trim();
         syncShopButton();
       });
+
+      var sellerTabLogin = document.getElementById('sellerTabLogin');
+      var sellerTabCreate = document.getElementById('sellerTabCreate');
+      var sellerCreateView = document.getElementById('sellerCreateView');
+      var sellerLoginView = document.getElementById('sellerLoginView');
+      var sellerTitle = document.getElementById('sellerTitle');
+      var sellerSub = document.getElementById('sellerSub');
+      var sellerLoginEmail = document.getElementById('sellerLoginEmail');
+      var sellerLoginPass = document.getElementById('sellerLoginPass');
+      var sellerLoginBtn = document.getElementById('sellerLoginBtn');
+
+      function syncSellerLogin() {
+        sellerLoginBtn.disabled = !(sellerLoginEmail.value.trim() && sellerLoginPass.value);
+      }
+      function showSellerView(view) {
+        var isLogin = view === 'login';
+        sellerCreateView.hidden = isLogin;
+        sellerLoginView.hidden = !isLogin;
+        sellerTabLogin.classList.toggle('active', isLogin);
+        sellerTabCreate.classList.toggle('active', !isLogin);
+        sellerTitle.textContent = isLogin ? 'Login' : 'Create Seller Account';
+        sellerSub.textContent = isLogin ? 'Sign in with your Email ID & Password' : 'Register with Email & Password';
+        if (isLogin) {
+          sellerLoginEmail.value = sellerEmail.value.trim();
+          syncSellerLogin();
+        }
+      }
+      sellerTabLogin.addEventListener('click', function () { showSellerView('login'); });
+      sellerTabCreate.addEventListener('click', function () { showSellerView('create'); });
+      sellerLoginEmail.addEventListener('input', syncSellerLogin);
+      sellerLoginPass.addEventListener('input', syncSellerLogin);
+      // Done on the summary opens the seller login view
+      document.getElementById('sellerDone').addEventListener('click', function () { showSellerView('login'); });
 
       /* ---------- Shop registration ---------- */
       var shopEmail = document.getElementById('shopEmail');

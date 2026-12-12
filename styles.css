@@ -1980,6 +1980,30 @@ textarea {
   height: 18px;
 }
 
+/* ---------- Seller login view ---------- */
+.seller-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sl-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #e9f9f0;
+  border: 1px solid #b7e7cc;
+  color: #166a3f;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sl-banner svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 /* ---------- Content placeholder ---------- */
 .content {
   padding: 24px;
