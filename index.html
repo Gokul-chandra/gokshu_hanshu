@@ -369,6 +369,7 @@
             <h3>Naye Shopwala Ke Liye Registration</h3>
             <p>Dukan ki details bharein, phir register karein</p>
           </div>
+          <button type="button" class="sf-reset" id="shopReset">Reset</button>
         </div>
 
         <div class="sf-group">
@@ -761,6 +762,18 @@
       shopTerms.addEventListener('change', syncShopButton);
       shopRegBtn.addEventListener('click', fillSummary);
       syncShopButton();
+
+      // Reset clears every shop field so the form can be filled again
+      document.getElementById('shopReset').addEventListener('click', function () {
+        Array.prototype.forEach.call(
+          document.querySelectorAll('.shop-form input[type="text"], .shop-form input[type="tel"], .shop-form input[type="email"]'),
+          function (f) { f.value = ''; }
+        );
+        shopTerms.checked = true;
+        shopMapBox.textContent = 'Abhi koi location nahi chuni gayi';
+        shopMapBox.classList.add('empty');
+        syncShopButton();
+      });
 
       function fillSummary() {
         function v(id) {

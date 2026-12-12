@@ -1938,6 +1938,25 @@ textarea {
   font-size: 14px;
 }
 
+/* ---------- Shop reset button ---------- */
+.sf-reset {
+  margin-left: auto;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #d5dbe8;
+  background: #fff;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sf-reset:hover {
+  background: #f1f4fb;
+}
+
 /* ---------- Content placeholder ---------- */
 .content {
   padding: 24px;
