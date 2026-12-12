@@ -1817,6 +1817,127 @@ textarea {
   }
 }
 
+/* ---------- Summary page + extra shop elements ---------- */
+.back-top {
+  align-self: flex-start;
+}
+.map-box {
+  font-size: 14px;
+  color: #1c2b4a;
+  min-height: 22px;
+  line-height: 1.4;
+}
+.map-box.empty {
+  color: #9aa5b8;
+}
+.sum-card {
+  width: min(480px, 100%);
+  gap: 14px;
+  padding: 22px 24px 24px;
+}
+.sum-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sum-head .ac-head-text {
+  flex: 1;
+}
+.sum-status {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e9f9f0;
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sum-status svg {
+  width: 34px;
+  height: 34px;
+}
+.sum-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #15803d;
+}
+.sum-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111d3a;
+  margin-top: 2px;
+}
+.sum-notice {
+  background: #fff8db;
+  border: 1px solid #f3dc7a;
+  color: #8a5a00;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.sum-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3b4a66;
+}
+.sum-text strong {
+  color: #111d3a;
+}
+.sum-box {
+  border: 1px solid #e3e8f2;
+  border-radius: 12px;
+  padding: 4px 16px;
+  background: #fafbfe;
+}
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 11px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  border-bottom: 1px solid #eceff5;
+}
+.sum-row:last-child {
+  border-bottom: none;
+}
+.sum-row strong {
+  color: #111d3a;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.sum-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+.btn-outline {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #d5dbe8;
+  background: #fff;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: #f1f4fb;
+}
+.btn-done {
+  height: 44px;
+  padding: 0 26px;
+  font-size: 14px;
+}
+
 /* ---------- Content placeholder ---------- */
 .content {
   padding: 24px;

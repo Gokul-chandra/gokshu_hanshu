@@ -242,7 +242,7 @@
           <h3>Create Seller Account</h3>
           <p>Register with Email &amp; Password</p>
         </div>
-        <button type="button" class="ac-close" data-close aria-label="Close">&times;</button>
+        <button type="button" class="back-btn" data-back aria-label="Back">&larr;</button>
       </div>
 
       <div class="seg">
@@ -279,7 +279,7 @@
 
     <!-- Delivery Partner: welcome screen -->
     <section class="auth-full screen" data-screen="Delivery Partner" hidden>
-      <button type="button" class="af-back" data-close aria-label="Back">&larr;</button>
+      <button type="button" class="af-back" data-back aria-label="Back">&larr;</button>
 
       <div class="af-top">
         <svg class="af-scooter" viewBox="0 0 120 80" aria-hidden="true">
@@ -305,6 +305,7 @@
 
     <!-- Customer: sign in -->
     <section class="auth-card screen" data-screen="Customer" hidden>
+      <button type="button" class="back-btn back-top" data-back aria-label="Back">&larr;</button>
       <h3>Sign in to Gokshu</h3>
       <p class="sub">Log in using your Mobile Number or Email ID. Your login and current delivery location will be saved to your Profile.</p>
 
@@ -373,15 +374,15 @@
         <div class="sf-group">
           <div class="sf-title"><span class="sf-num">1</span> Basic Identity</div>
           <div class="sf-grid">
-            <label class="sf-field"><span>Shop / Business Name</span><input type="text" placeholder="Dukan ka Naam" /></label>
-            <label class="sf-field"><span>Owner's Full Name</span><input type="text" placeholder="Malik ka Poora Naam" /></label>
+            <label class="sf-field"><span>Shop / Business Name</span><input type="text" id="shopName" placeholder="Dukan ka Naam" /></label>
+            <label class="sf-field"><span>Owner's Full Name</span><input type="text" id="shopOwner" placeholder="Malik ka Poora Naam" /></label>
           </div>
         </div>
 
         <div class="sf-group">
           <div class="sf-title"><span class="sf-num">2</span> Contact</div>
           <div class="sf-grid">
-            <label class="sf-field"><span>Primary Mobile Number</span><input type="tel" inputmode="numeric" placeholder="WhatsApp/SMS alerts ke liye" /></label>
+            <label class="sf-field"><span>Primary Mobile Number</span><input type="tel" inputmode="numeric" id="shopMobile" maxlength="10" placeholder="WhatsApp/SMS alerts ke liye" /></label>
             <label class="sf-field"><span>Business Email Address</span><input type="email" id="shopEmail" /></label>
           </div>
         </div>
@@ -391,10 +392,12 @@
             <div class="sf-title"><span class="sf-num">3</span> Location</div>
             <button type="button" class="sf-link" data-next="Location">Choose Shop Location (Map / GPS)</button>
           </div>
+          <div class="sf-field full"><span>Map se chuni hui location</span><div class="map-box empty" id="shopMapBox">Abhi koi location nahi chuni gayi</div></div>
+          <label class="sf-field full"><span>Manual location (type karein)</span><input type="text" class="opt" placeholder="Area, landmark ya colony likhein" /></label>
           <div class="sf-grid">
-            <label class="sf-field full"><span>Shop Address (Line 1)</span><input type="text" placeholder="Map icon tap karein ya address likhein" /></label>
-            <label class="sf-field"><span>City</span><input type="text" placeholder="City" /></label>
-            <label class="sf-field"><span>Pincode</span><input type="text" inputmode="numeric" placeholder="Pincode" /></label>
+            <label class="sf-field full"><span>Shop Address (Line 1)</span><input type="text" id="shopAddress" placeholder="Map icon tap karein ya address likhein" /></label>
+            <label class="sf-field"><span>City</span><input type="text" id="shopCity" placeholder="City" /></label>
+            <label class="sf-field"><span>Pincode</span><input type="text" inputmode="numeric" id="shopPin" placeholder="Pincode" /></label>
           </div>
         </div>
 
@@ -403,8 +406,48 @@
           <span>Main Gokshu Ke <a href="#">Terms &amp; Conditions</a> Ko Manzoor Karta Hoon</span>
         </label>
 
-        <button type="button" class="btn-primary btn-block btn-lg" id="shopRegBtn" disabled>Register</button>
+        <button type="button" class="btn-primary btn-block btn-lg" id="shopRegBtn" data-next="Summary" disabled>Register</button>
         <p class="sf-foot">Pehle Se Register Hain? <a href="#">Yahan Login Karein</a></p>
+      </div>
+    </section>
+
+    <!-- Summary: seller account summary after shop registration -->
+    <section class="auth-card sum-card screen" data-screen="Summary" hidden>
+      <div class="sum-head">
+        <button type="button" class="back-btn" data-back aria-label="Back">&larr;</button>
+        <div class="ac-head-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ac-head-text">
+          <h3>Gokshu Seller Account</h3>
+          <p>Verified seller dashboard summary</p>
+        </div>
+      </div>
+
+      <div class="sum-status" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div>
+        <div class="sum-label">Under Review</div>
+        <h3 class="sum-title">Waiting for Admin Verification</h3>
+      </div>
+
+      <div class="sum-notice">Admin aapki details check karke verify karega. Verify hone ke baad apne Email aur Password se login karke dashboard khol sakte hain.</div>
+
+      <p class="sum-text">Storefront <strong data-sum="shop"></strong> is registered under <strong data-sum="email"></strong>. Verify your email or sign in with Google to sync this seller profile to your Gokshu cloud account.</p>
+
+      <div class="sum-box">
+        <div class="sum-row"><span>Owner</span><strong data-sum="owner"></strong></div>
+        <div class="sum-row"><span>Mobile</span><strong data-sum="mobile"></strong></div>
+        <div class="sum-row"><span>Email</span><strong data-sum="email"></strong></div>
+        <div class="sum-row"><span>Pickup</span><strong data-sum="pickup"></strong></div>
+      </div>
+
+      <div class="sum-actions">
+        <button type="button" class="btn-outline" data-back>Edit Business Details</button>
+        <button type="button" class="btn-outline" data-next="Customer">Login / Switch Seller</button>
+        <button type="button" class="btn-primary btn-done" data-close>Done</button>
       </div>
     </section>
 
@@ -414,7 +457,7 @@
         <button type="button" class="loc-back" data-back aria-label="Back">&larr;</button>
         <label class="loc-search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input type="text" placeholder="Search area, street, colony, or PIN" aria-label="Search area, street, colony, or PIN" />
+          <input type="text" id="locSearch" placeholder="Search area, street, colony, or PIN" aria-label="Search area, street, colony, or PIN" />
         </label>
       </div>
 
@@ -452,7 +495,7 @@
           <svg viewBox="0 0 34 44"><path d="M17 1C8 1 1 8 1 17c0 12 16 26 16 26s16-14 16-26C33 8 26 1 17 1z" fill="#1d4ed8" stroke="#fff" stroke-width="2"/><circle cx="17" cy="17" r="6" fill="#f5c518"/></svg>
         </div>
 
-        <button type="button" class="loc-gps">
+        <button type="button" class="loc-gps" id="locGps">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="12" x2="5" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="19" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           Use Current GPS
         </button>
@@ -467,7 +510,7 @@
         <div class="loc-handle"></div>
         <h4>Pin Your Delivery Location</h4>
         <p>Tap "Use Current GPS", search your street above, or tap on the map to set your doorstep for delivery.</p>
-        <button type="button" class="loc-cta" data-close>
+        <button type="button" class="loc-cta" id="locCta" data-back>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
           Select this address
         </button>
@@ -488,65 +531,53 @@
       <input class="inp" type="password" />
 
       <button type="button" class="btn-admin">Sign in</button>
-      <button type="button" class="link-btn" data-close>Back to home</button>
+      <button type="button" class="link-btn" data-back>Back</button>
     </section>
 
   </div>
 
   <script>
     (function () {
+      /* ---------- Delivery location dropdown (navbar) ---------- */
       var wrap = document.getElementById('locWrap');
       var btn = wrap.querySelector('.location');
       var closeBtn = document.getElementById('dpClose');
       var confirmBtn = document.getElementById('dpConfirm');
-
-      function setOpen(open) {
-        wrap.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', String(open));
-      }
-
-      // Click / tap toggles the panel (works on touch too)
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        setOpen(!wrap.classList.contains('open'));
-      });
-
       var searchInput = document.getElementById('dpSearch');
       var currentBtn = document.getElementById('dpCurrent');
       var selectedText = document.getElementById('dpSelectedText');
       var tagInput = document.getElementById('dpTag');
       var locName = wrap.querySelector('.loc-name');
-      var DEFAULT_TEXT = 'Tap “Use Current Device Location”, search your area above, or click the map.';
       var selectedPlace = null;
 
+      function setOpen(open) {
+        wrap.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      }
       function dismiss() {
         setOpen(false);
-        // Stop hover from reopening the panel until the mouse leaves
         wrap.classList.add('dismissed');
       }
-
       function showSelected(text) {
         selectedPlace = text;
         selectedText.textContent = text;
       }
 
-      // Re-open via click clears the dismissed state
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
         wrap.classList.remove('dismissed');
+        setOpen(!wrap.classList.contains('open'));
       });
       wrap.addEventListener('mouseleave', function () {
         wrap.classList.remove('dismissed');
       });
-
       closeBtn.addEventListener('click', dismiss);
-
       searchInput.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && searchInput.value.trim()) {
           e.preventDefault();
           showSelected(searchInput.value.trim());
         }
       });
-
       currentBtn.addEventListener('click', function () {
         if (!navigator.geolocation) {
           showSelected('Is browser mein location support nahi hai. Area search karein.');
@@ -562,7 +593,6 @@
           }
         );
       });
-
       confirmBtn.addEventListener('click', function () {
         if (selectedPlace) {
           var tag = tagInput.value.trim() || 'Home';
@@ -571,19 +601,16 @@
         }
         dismiss();
       });
-
-      // Click outside or Esc closes the panel
-      document.addEventListener('click', function (e) {
-        if (!wrap.contains(e.target)) setOpen(false);
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') setOpen(false);
+      wrap.querySelectorAll('.dp-map-toolbar .chip:not(.chip-icon)').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          wrap.querySelectorAll('.dp-map-toolbar .chip:not(.chip-icon)').forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+        });
       });
 
-      // ---- Account menu ----
+      /* ---------- Account menu ---------- */
       var accWrap = document.getElementById('accWrap');
       var accBtn = accWrap.querySelector('.account');
-      var accName = accWrap.querySelector('.acc-name');
 
       function setAccOpen(open) {
         accWrap.classList.toggle('open', open);
@@ -593,7 +620,6 @@
         setAccOpen(false);
         accWrap.classList.add('dismissed');
       }
-
       accBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         accWrap.classList.remove('dismissed');
@@ -603,18 +629,25 @@
         accWrap.classList.remove('dismissed');
       });
 
-      // ---- Role pages (opened from Account menu) ----
+      document.addEventListener('click', function (e) {
+        if (!wrap.contains(e.target)) setOpen(false);
+        if (!accWrap.contains(e.target)) setAccOpen(false);
+      });
+
+      /* ---------- Role pages overlay with back navigation ---------- */
       var overlay = document.getElementById('authOverlay');
       var screens = overlay.querySelectorAll('.screen');
+      var currentRole = null;
+      var navStack = [];
 
-      var prevRole = null;
       function showScreen(role) {
         screens.forEach(function (s) {
           s.hidden = s.getAttribute('data-screen') !== role;
         });
+        currentRole = role;
       }
       function openScreen(role) {
-        prevRole = null;
+        navStack = [];
         showScreen(role);
         overlay.classList.add('open');
         overlay.setAttribute('aria-hidden', 'false');
@@ -622,6 +655,17 @@
       function closeScreen() {
         overlay.classList.remove('open');
         overlay.setAttribute('aria-hidden', 'true');
+      }
+      function goNext(role) {
+        navStack.push(currentRole);
+        showScreen(role);
+      }
+      function goBack() {
+        if (navStack.length) {
+          showScreen(navStack.pop());
+        } else {
+          closeScreen();
+        }
       }
 
       accWrap.querySelectorAll('.am-item').forEach(function (item) {
@@ -631,75 +675,30 @@
         });
       });
 
-      // Navigation inside the overlay: data-next moves forward, data-back returns,
-      // data-close or a backdrop click closes the whole overlay
+      // data-next moves forward, data-back goes one step back, data-close exits (Done)
       overlay.addEventListener('click', function (e) {
         var target = e.target;
         var nextBtn = target.closest && target.closest('[data-next]');
         var backBtn = target.closest && target.closest('[data-back]');
+        var exitBtn = target.closest && target.closest('[data-close]');
         if (nextBtn) {
-          prevRole = overlay.querySelector('.screen:not([hidden])').getAttribute('data-screen');
-          showScreen(nextBtn.getAttribute('data-next'));
+          goNext(nextBtn.getAttribute('data-next'));
           return;
         }
         if (backBtn) {
-          if (prevRole) {
-            showScreen(prevRole);
-            prevRole = null;
-          } else {
-            closeScreen();
-          }
+          goBack();
           return;
         }
-        if (target === overlay || (target.closest && target.closest('[data-close]'))) {
+        if (exitBtn) {
           closeScreen();
         }
       });
 
-      // Seller "Register & Continue" stays hidden until email and both passwords are filled
-      var sellerEmail = document.getElementById('sellerEmail');
-      var sellerPass = document.getElementById('sellerPass');
-      var sellerConfirm = document.getElementById('sellerConfirm');
-      var sellerRegBtn = document.getElementById('sellerRegBtn');
-      var shopEmail = document.getElementById('shopEmail');
-
-      function syncSellerButton() {
-        sellerRegBtn.disabled = !(sellerEmail.value.trim() && sellerPass.value && sellerConfirm.value);
-      }
-      [sellerEmail, sellerPass, sellerConfirm].forEach(function (el) {
-        el.addEventListener('input', syncSellerButton);
-      });
-
-      // Pass the seller's email on to the shop registration page
-      sellerRegBtn.addEventListener('click', function () {
-        var email = sellerEmail.value.trim();
-        shopEmail.value = email;
-        syncShopButton();
-      });
-
-      // Shop "Register" stays hidden until every field is filled and terms are accepted
-      var shopRegBtn = document.getElementById('shopRegBtn');
-      var shopFields = document.querySelectorAll('.shop-form input[type="text"], .shop-form input[type="tel"], .shop-form input[type="email"]');
-      var shopTerms = document.querySelector('.shop-form .sf-check input');
-
-      function syncShopButton() {
-        var allFilled = Array.prototype.every.call(shopFields, function (f) {
-          return f.value.trim() !== '';
-        });
-        shopRegBtn.disabled = !(allFilled && shopTerms.checked);
-      }
-      Array.prototype.forEach.call(shopFields, function (f) {
-        f.addEventListener('input', syncShopButton);
-      });
-      shopTerms.addEventListener('change', syncShopButton);
-      syncShopButton();
-
-      // Login with Mobile stays hidden until a 10-digit number is typed
-      var mobileInput = document.getElementById('mobileInput');
-      var loginMobileBtn = document.getElementById('loginMobileBtn');
-      mobileInput.addEventListener('input', function () {
-        mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
-        loginMobileBtn.hidden = mobileInput.value.length !== 10;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        setOpen(false);
+        setAccOpen(false);
+        if (overlay.classList.contains('open')) goBack();
       });
 
       // Segment tabs: only one active per group
@@ -712,19 +711,102 @@
         });
       });
 
-      document.addEventListener('click', function (e) {
-        if (!accWrap.contains(e.target)) setAccOpen(false);
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') setAccOpen(false);
+      /* ---------- Customer: Login with Mobile ---------- */
+      var mobileInput = document.getElementById('mobileInput');
+      var loginMobileBtn = document.getElementById('loginMobileBtn');
+      mobileInput.addEventListener('input', function () {
+        mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+        loginMobileBtn.hidden = mobileInput.value.length !== 10;
       });
 
-      // Map chips: visual toggle only
-      wrap.querySelectorAll('.dp-map-toolbar .chip:not(.chip-icon)').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          wrap.querySelectorAll('.dp-map-toolbar .chip:not(.chip-icon)').forEach(function (c) { c.classList.remove('active'); });
-          chip.classList.add('active');
+      /* ---------- Seller account ---------- */
+      var sellerEmail = document.getElementById('sellerEmail');
+      var sellerPass = document.getElementById('sellerPass');
+      var sellerConfirm = document.getElementById('sellerConfirm');
+      var sellerRegBtn = document.getElementById('sellerRegBtn');
+
+      function syncSellerButton() {
+        sellerRegBtn.disabled = !(sellerEmail.value.trim() && sellerPass.value && sellerConfirm.value);
+      }
+      [sellerEmail, sellerPass, sellerConfirm].forEach(function (el) {
+        el.addEventListener('input', syncSellerButton);
+      });
+      sellerRegBtn.addEventListener('click', function () {
+        shopEmail.value = sellerEmail.value.trim();
+        syncShopButton();
+      });
+
+      /* ---------- Shop registration ---------- */
+      var shopEmail = document.getElementById('shopEmail');
+      var shopMobile = document.getElementById('shopMobile');
+      var shopRegBtn = document.getElementById('shopRegBtn');
+      var shopTerms = document.querySelector('.shop-form .sf-check input');
+      var shopFields = document.querySelectorAll(
+        '.shop-form input[type="text"]:not(.opt), .shop-form input[type="tel"], .shop-form input[type="email"]'
+      );
+
+      function syncShopButton() {
+        var allFilled = Array.prototype.every.call(shopFields, function (f) {
+          return f.value.trim() !== '';
         });
+        shopRegBtn.disabled = !(allFilled && shopMobile.value.length === 10 && shopTerms.checked);
+      }
+      Array.prototype.forEach.call(shopFields, function (f) {
+        f.addEventListener('input', syncShopButton);
+      });
+      shopMobile.addEventListener('input', function () {
+        shopMobile.value = shopMobile.value.replace(/\D/g, '').slice(0, 10);
+        syncShopButton();
+      });
+      shopTerms.addEventListener('change', syncShopButton);
+      shopRegBtn.addEventListener('click', fillSummary);
+      syncShopButton();
+
+      function fillSummary() {
+        function v(id) {
+          return document.getElementById(id).value.trim();
+        }
+        var pickup = [v('shopAddress'), v('shopCity'), v('shopPin') ? 'PIN ' + v('shopPin') : '']
+          .filter(Boolean)
+          .join(', ');
+        var values = {
+          shop: v('shopName'),
+          owner: v('shopOwner'),
+          mobile: '+91 ' + v('shopMobile'),
+          email: v('shopEmail'),
+          pickup: pickup
+        };
+        document.querySelectorAll('[data-sum]').forEach(function (el) {
+          el.textContent = values[el.getAttribute('data-sum')];
+        });
+      }
+
+      /* ---------- Location picker (phone page) ---------- */
+      var locSearch = document.getElementById('locSearch');
+      var locGps = document.getElementById('locGps');
+      var locCta = document.getElementById('locCta');
+      var shopMapBox = document.getElementById('shopMapBox');
+      var gpsText = '';
+
+      locGps.addEventListener('click', function () {
+        if (!navigator.geolocation) {
+          gpsText = 'GPS available nahi hai';
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          function (p) {
+            gpsText = 'GPS: ' + p.coords.latitude.toFixed(5) + ', ' + p.coords.longitude.toFixed(5);
+          },
+          function () {
+            gpsText = 'GPS permission nahi mili';
+          }
+        );
+      });
+      // Select saves the chosen place into the shop form, then goes back
+      locCta.addEventListener('click', function () {
+        var text = locSearch.value.trim() || gpsText || 'Map par chuni hui jagah';
+        shopMapBox.textContent = text;
+        shopMapBox.classList.remove('empty');
       });
     })();
   </script>
