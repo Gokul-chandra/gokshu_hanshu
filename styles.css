@@ -3192,3 +3192,41 @@ section[data-screen="Customer"] h3 {
     box-shadow: none;
   }
 }
+
+/* ---------- Customer: phone layout (opens from account menu) ---------- */
+.auth-overlay > .cust-card.cust-phone {
+  width: min(var(--sheet-app), 100%);
+  max-height: min(880px, 92vh);
+  height: auto;
+  margin: auto;
+  padding: 22px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: #fff;
+  color: #1c2b4a;
+  border-radius: var(--sheet-radius);
+  box-shadow: var(--sheet-shadow);
+}
+.cust-phone[hidden] { display: none; }
+.cust-phone h3 { font-weight: 700; letter-spacing: -0.01em; }
+.auth-overlay > .cust-card.cust-phone > * { align-self: stretch; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.auth-overlay > .cust-card.cust-phone .cust-badge,
+.auth-overlay > .cust-card.cust-phone h3,
+.auth-overlay > .cust-card.cust-phone .sub { align-self: center; }
+@media (max-width: 600px) {
+  .auth-overlay > .cust-card.cust-phone {
+    width: 100%;
+    max-height: none;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 18px 16px 24px;
+  }
+}
+.auth-overlay > .cust-card.cust-phone > * { align-self: stretch; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.auth-overlay > .cust-card.cust-phone .cust-badge,
+.auth-overlay > .cust-card.cust-phone h3,
+.auth-overlay > .cust-card.cust-phone .sub { align-self: center; }
