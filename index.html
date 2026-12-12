@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GOKSHU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -225,9 +228,33 @@
     </div>
   </header>
 
-  <main class="content">
-    <p class="preview-note">Navbar preview. Browser width badhakar responsive behaviour dekh sakte hain.</p>
-  </main>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Dashboard navigation">
+      <div class="sb-section">
+        <div class="sb-label">SELL</div>
+        <nav class="sb-nav">
+          <a class="sb-link" href="#">Dashboard</a>
+          <a class="sb-link" href="#">Fast Order</a>
+          <a class="sb-link" href="#">Enquiry</a>
+          <a class="sb-link" href="#">Your Cart</a>
+        </nav>
+      </div>
+      <div class="sb-section">
+        <div class="sb-label">RECORDS</div>
+        <nav class="sb-nav">
+          <a class="sb-link active" href="#" aria-current="page">All Orders</a>
+          <a class="sb-link" href="#">Customers</a>
+          <a class="sb-link" href="#">Order Report</a>
+          <a class="sb-link" href="#">Vehicle Details</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <p class="preview-note">Navbar preview. Browser width badhakar responsive behaviour dekh sakte hain.</p>
+      <h1 class="page-title">All Orders</h1>
+    </main>
+  </div>
 
   <!-- Role pages: opened from the Account menu -->
   <div class="auth-overlay" id="authOverlay" aria-hidden="true">
@@ -355,7 +382,7 @@
           <path d="M-20 430 C 100 410, 200 460, 420 420" fill="none" stroke="#f7dd86" stroke-width="13"/>
           <path d="M280 -10 C 260 120, 310 260, 290 420 S 300 520, 300 530" fill="none" stroke="#ffffff" stroke-width="8"/>
           <path d="M-20 200 L 420 240" fill="none" stroke="#ffffff" stroke-width="7"/>
-          <g fill="#5b6b86" font-size="13" font-family="Segoe UI, Arial, sans-serif">
+          <g fill="#5b6b86" font-size="13" font-family="Inter, sans-serif">
             <text x="40" y="70">Haripura</text>
             <text x="250" y="160">Halduchaur</text>
             <text x="60" y="260">Gularbhoj</text>

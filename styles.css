@@ -16,10 +16,22 @@
 }
 
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   background: var(--page-bg);
   color: var(--navy);
   min-height: 100vh;
+}
+
+/* Form controls and buttons use the page font too */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 /* ---------- Navbar ---------- */
@@ -1462,6 +1474,97 @@ body {
   .af-tag {
     margin-top: 20px;
     font-size: 18px;
+  }
+}
+
+/* ---------- Dashboard shell + sidebar ---------- */
+.app-shell {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - 76px);
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  align-self: stretch;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  padding: 20px 14px 24px;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sb-section + .sb-section {
+  margin-top: 22px;
+}
+
+/* 11px uppercase section headings, 0.06em tracking */
+.sb-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8a96ad;
+  padding: 0 12px;
+  margin-bottom: 6px;
+}
+
+.sb-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Regular menu items: 14px / 500 */
+.sb-link {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #3b4a66;
+  text-decoration: none;
+}
+.sb-link:hover {
+  background: #f1f4fb;
+  color: var(--navy);
+}
+
+/* Active menu item: 14px / 600 */
+.sb-link.active {
+  font-weight: 600;
+  background: #e8efff;
+  color: var(--navy);
+}
+
+.app-shell .content {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-title {
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #111d3a;
+}
+
+/* Below 900px the sidebar stacks above the content at full width */
+@media (max-width: 900px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    align-self: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 14px;
+  }
+  .sb-section + .sb-section {
+    margin-top: 16px;
   }
 }
 
