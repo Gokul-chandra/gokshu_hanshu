@@ -353,7 +353,8 @@
       <p class="terms">By continuing, I agree to Gokshu's <a href="#">Terms of Use</a> &amp; <a href="#">Privacy Policy</a>.</p>
 
       <div class="row-between">
-        <button type="button" class="btn-primary btn-auto" id="sellerRegBtn" data-next="Shop" disabled>Register &amp; Continue &rarr;</button>
+        <p class="sl-error" id="sellerCreateErr" hidden>Ye email pehle se account mein hai. Login karein.</p>
+        <button type="button" class="btn-primary btn-auto" id="sellerRegBtn" disabled>Register &amp; Continue &rarr;</button>
         <a href="#" class="link-blue">Already registered? Login</a>
       </div>
 
@@ -365,12 +366,12 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Application details saved. Please log in to open your Seller Dashboard.</span>
         </div>
-        <input class="inp" type="email" id="sellerLoginEmail" placeholder="Email ID" />
+        <input class="inp" type="text" id="sellerLoginEmail" placeholder="Email ID ya Mobile Number" />
         <div class="inp-wrap">
           <input class="inp" type="password" id="sellerLoginPass" placeholder="Password *" />
           <span class="eye" aria-hidden="true">&#128065;</span>
         </div>
-        <p class="sl-error" id="sellerLoginErr" hidden>Email ya password galat hai. Wahi email aur password use karein jo account banate waqt diya tha.</p>
+        <p class="sl-error" id="sellerLoginErr" hidden>Email/mobile ya password galat hai. Account nahi hai to Create Account karein.</p>
         <button type="button" class="btn-primary btn-block btn-lg" id="sellerLoginBtn" disabled>Login with Email &amp; Password</button>
       </div>
     </section>
@@ -505,7 +506,8 @@
           <span>Main Gokshu Ke <a href="#">Terms &amp; Conditions</a> Ko Manzoor Karta Hoon</span>
         </label>
 
-        <button type="button" class="btn-primary btn-block btn-lg" id="shopRegBtn" data-next="Summary" disabled>Register</button>
+        <p class="sl-error" id="shopErr" hidden></p>
+        <button type="button" class="btn-primary btn-block btn-lg" id="shopRegBtn" disabled>Register</button>
         <p class="sf-foot">Pehle Se Register Hain? <a href="#">Yahan Login Karein</a></p>
       </div>
     </section>
@@ -830,10 +832,32 @@
       [sellerEmail, sellerPass, sellerConfirm].forEach(function (el) {
         el.addEventListener('input', syncSellerButton);
       });
+      // Register & Continue creates a permanent account (or updates the one being created)
       sellerRegBtn.addEventListener('click', function () {
-        registered = { email: sellerEmail.value.trim(), pass: sellerPass.value };
-        shopEmail.value = sellerEmail.value.trim();
+        var email = sellerEmail.value.trim().toLowerCase();
+        var pass = sellerPass.value;
+        var acc = currentAccount();
+        if (emailTaken(email, acc ? acc.id : null)) {
+          sellerCreateErr.hidden = false;
+          return;
+        }
+        sellerCreateErr.hidden = true;
+        if (acc) {
+          acc.email = email;
+          acc.password = pass;
+        } else {
+          acc = {
+            id: 'acc_' + Date.now() + '_' + Math.floor(Math.random() * 100000),
+            email: email, password: pass, mobile: '', shopName: '', owner: '',
+            address: '', city: '', pin: '', map: '', manual: ''
+          };
+          loadAccounts().push(acc);
+          currentId = acc.id;
+        }
+        saveAccounts();
+        shopEmail.value = email;
         syncShopButton();
+        goNext('Shop');
       });
 
       var sellerTabLogin = document.getElementById('sellerTabLogin');
@@ -846,18 +870,62 @@
       var sellerLoginPass = document.getElementById('sellerLoginPass');
       var sellerLoginBtn = document.getElementById('sellerLoginBtn');
 
-      // Credentials used when the seller account was created (kept in memory only)
-      var registered = { email: '', pass: '' };
+      /* ---------- Accounts saved in this browser ---------- */
+      var STORE_KEY = 'gokshu_accounts_v1';
+      var accountsCache = null;
+      var currentId = null;
       var sellerLoginErr = document.getElementById('sellerLoginErr');
+      var sellerCreateErr = document.getElementById('sellerCreateErr');
+      var shopErr = document.getElementById('shopErr');
 
-      function loginMatches() {
-        return registered.pass !== '' &&
-          sellerLoginEmail.value.trim().toLowerCase() === registered.email.toLowerCase() &&
-          sellerLoginPass.value === registered.pass;
+      function loadAccounts() {
+        if (accountsCache) return accountsCache;
+        try {
+          accountsCache = JSON.parse(localStorage.getItem(STORE_KEY)) || [];
+        } catch (err) {
+          accountsCache = [];
+        }
+        return accountsCache;
       }
+      function saveAccounts() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(loadAccounts()));
+        } catch (err) {
+          // Storage blocked: accounts still work until the page is closed
+        }
+      }
+      function currentAccount() {
+        var list = loadAccounts();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === currentId) return list[i];
+        }
+        return null;
+      }
+      function emailTaken(email, exceptId) {
+        var e = email.trim().toLowerCase();
+        return loadAccounts().some(function (a) { return a.email === e && a.id !== exceptId; });
+      }
+      function mobileTaken(mob, exceptId) {
+        return !!mob && loadAccounts().some(function (a) { return a.mobile === mob && a.id !== exceptId; });
+      }
+      // One email OR one mobile number, plus the password, opens the account
+      function findAccount(identifier, password) {
+        var raw = identifier.trim();
+        var em = raw.toLowerCase();
+        var mob = raw.replace(/\D/g, '');
+        var list = loadAccounts();
+        for (var i = 0; i < list.length; i++) {
+          var a = list[i];
+          var byEmail = raw.indexOf('@') > -1 && a.email === em;
+          var byMobile = mob.length === 10 && a.mobile === mob;
+          if ((byEmail || byMobile) && a.password === password) return a;
+        }
+        return null;
+      }
+
       function syncSellerLogin() {
         var filled = sellerLoginEmail.value.trim() && sellerLoginPass.value;
-        var ok = loginMatches();
+        var ok = !!findAccount(sellerLoginEmail.value, sellerLoginPass.value);
         sellerLoginBtn.disabled = !ok;
         sellerLoginErr.hidden = !filled || ok;
       }
@@ -885,7 +953,9 @@
       var dashboard = document.getElementById('dashboard');
       var topNav = document.querySelector('header.navbar');
       sellerLoginBtn.addEventListener('click', function () {
-        if (!loginMatches()) return;
+        var acc = findAccount(sellerLoginEmail.value, sellerLoginPass.value);
+        if (!acc) return;
+        currentId = acc.id;
         closeScreen();
         setOpen(false);
         setAccOpen(false);
@@ -905,20 +975,17 @@
         document.getElementById('dtopTitle').textContent = el.textContent.trim();
       }
       function fillProfile() {
-        function v(id) {
-          return document.getElementById(id).value.trim();
-        }
-        var mob = v('shopMobile');
+        var acc = currentAccount() || {};
         var values = {
-          shop: v('shopName') || '—',
-          owner: v('shopOwner') || '—',
-          mobile: mob ? '+91 ' + mob : '—',
-          email: v('shopEmail') || '—',
-          address: v('shopAddress') || '—',
-          city: v('shopCity') || '—',
-          pin: v('shopPin') || '—',
-          map: shopMapBox.classList.contains('empty') ? '—' : shopMapBox.textContent,
-          manual: document.querySelector('.shop-form input.opt').value.trim() || '—'
+          shop: acc.shopName || '—',
+          owner: acc.owner || '—',
+          mobile: acc.mobile ? '+91 ' + acc.mobile : '—',
+          email: acc.email || '—',
+          address: acc.address || '—',
+          city: acc.city || '—',
+          pin: acc.pin || '—',
+          map: acc.map || '—',
+          manual: acc.manual || '—'
         };
         document.querySelectorAll('[data-prof]').forEach(function (el) {
           el.textContent = values[el.getAttribute('data-prof')];
@@ -985,7 +1052,29 @@
         syncShopButton();
       });
       shopTerms.addEventListener('change', syncShopButton);
-      shopRegBtn.addEventListener('click', fillSummary);
+      // Shop Register saves the shop details into the account, then shows the summary
+      shopRegBtn.addEventListener('click', function () {
+        var acc = currentAccount();
+        if (!acc) return;
+        var mob = shopMobile.value.replace(/\D/g, '');
+        if (mobileTaken(mob, acc.id)) {
+          shopErr.textContent = 'Ye mobile number pehle se kisi account mein hai.';
+          shopErr.hidden = false;
+          return;
+        }
+        shopErr.hidden = true;
+        acc.mobile = mob;
+        acc.shopName = document.getElementById('shopName').value.trim();
+        acc.owner = document.getElementById('shopOwner').value.trim();
+        acc.address = document.getElementById('shopAddress').value.trim();
+        acc.city = document.getElementById('shopCity').value.trim();
+        acc.pin = document.getElementById('shopPin').value.trim();
+        acc.map = shopMapBox.classList.contains('empty') ? '' : shopMapBox.textContent;
+        acc.manual = document.querySelector('.shop-form input.opt').value.trim();
+        saveAccounts();
+        fillSummary();
+        goNext('Summary');
+      });
       syncShopButton();
 
       // Reset clears every shop field so the form can be filled again
